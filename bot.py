@@ -2149,7 +2149,7 @@ class SubtitleBot:
             return
         try:
             raw = path.read_text(encoding="utf-8")
-            credit = '<font color="#1687ff">Translate by @Baby_5_advancetr_bot</font>'
+            credit = '<font face="Noto Serif Sinhala" color="#00FF00"><i><b>[ dgsubz.netlify.app Sinhala Subtitles ]</b></i></font>'
             first = f"0\n00:00:00,000 --> 00:00:10,000\n{credit}"
             last_end = max((x.end_ms for x in items), default=3000)
             end_start = max(0, last_end - 10000)
