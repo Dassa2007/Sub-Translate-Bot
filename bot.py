@@ -12,6 +12,9 @@ from datetime import date, datetime, timedelta, timezone
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
+import threading
+from flask import Flask
+from waitress import serve
 
 from telegram.constants import ParseMode
 from telegram.helpers import escape_markdown
@@ -2149,6 +2152,7 @@ class SubtitleBot:
             return
         try:
             raw = path.read_text(encoding="utf-8")
+            # මෙතන තමයි Watermark එක වෙනස් කරලා තියෙන්නේ
             credit = '<font face="Noto Serif Sinhala" color="#00FF00"><i><b>[ dgsubz.netlify.app Sinhala Subtitles ]</b></i></font>'
             first = f"0\n00:00:00,000 --> 00:00:10,000\n{credit}"
             last_end = max((x.end_ms for x in items), default=3000)
@@ -2376,6 +2380,20 @@ def build_application(settings: Settings) -> Application:
     app.bot_data["settings"] = settings
     return app
 
+# ---------------------------------------------------------------------------
+# Render Web Server (Keep Alive)
+# ---------------------------------------------------------------------------
+web_app = Flask(__name__)
+
+@web_app.route('/')
+@web_app.route('/health')
+def health_check():
+    return "Bot is running perfectly!", 200
+
+def run_web_server():
+    port = int(os.environ.get("PORT", 8080))
+    print(f"Starting Flask web server on port {port}...")
+    serve(web_app, host='0.0.0.0', port=port)
 
 def main():
     settings = Settings.from_env()
@@ -2384,6 +2402,10 @@ def main():
         print(f"[CONFIG] Missing GEMINI_API_KEY_{', GEMINI_API_KEY_'.join(missing_keys)}; key slots are preserved and skipped.", flush=True)
     print(f"[CONFIG] Gemini API keys configured: {sum(bool(k) for k in settings.gemini_keys)}/10", flush=True)
     settings.data_dir.mkdir(parents=True, exist_ok=True)
+    
+    # Render Web Service සඳහා Flask Server එක වෙනම Thread එකකින් ආරම්භ කිරීම
+    threading.Thread(target=run_web_server, daemon=True).start()
+    
     app = build_application(settings)
     print("Anime/Sinhala subtitle bot starting in polling mode…")
     app.run_polling(allowed_updates=Update.ALL_TYPES, drop_pending_updates=True)
