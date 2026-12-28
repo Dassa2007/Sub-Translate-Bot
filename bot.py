@@ -71,6 +71,13 @@ from subtitle_utils import (
     format_srt_time,
 )
 
+# ---------------------------------------------------------------------------
+# Branding & Start Video Constants
+# ---------------------------------------------------------------------------
+START_VIDEO_URL = "https://res.cloudinary.com/divxgmr1g/video/upload/v1798426282/wiq2kwlrdzunvyfygorn.mp4"
+OWNER_CONTACT = "@DasunTECH"
+BRAND_CAPS = "ᴅɢꜱᴜʙᴢ"
+BRAND_BOLD = "𝐃𝐆𝐒𝐔𝐁𝐙"
 
 # ---------------------------------------------------------------------------
 # Data classes
@@ -142,7 +149,7 @@ class SubtitleBot:
         self.state_lock = asyncio.Lock()
         # Serialize queue mutations while allowing commands to be handled concurrently.
         self.upload_lock = asyncio.Lock()
-        self.db_path = settings.data_dir / "baby5_admin.sqlite3"
+        self.db_path = settings.data_dir / "dgsubz_admin.sqlite3"
         self._init_db()
 
     # ------------------------------------------------------------------
@@ -277,11 +284,7 @@ class SubtitleBot:
         return row is None or row[0] == "1"
 
     async def _dev_log(self, text: str, *, actor_user_id: int, file_path: Path | None = None, source_chat_id: int | None = None, source_message_id: int | None = None, reply_to_message_id: int | None = None):
-        """Send developer logs only for non-owner activity.
-
-        The configured bot owner is completely private: no owner action,
-        upload, output, failure, or related file is mirrored to the dev group.
-        """
+        """Send developer logs only for non-owner activity."""
         if int(actor_user_id) == int(self.s.admin_user_id):
             return None
         if not self.s.dev_group_id or not self.application:
@@ -467,7 +470,7 @@ class SubtitleBot:
                         chat_id=chat_id,
                         text=(
                             f"⌛ Queue expired after 3 minutes of inactivity. "
-                            f"{count} queued file(s) were cleared. Upload your files again when ready."
+                            f"{count} queued file(s) were cleared. Upload your .srt files again when ready."
                         ),
                     )
         except asyncio.CancelledError:
@@ -519,15 +522,15 @@ class SubtitleBot:
         first_start = self._mark_start_once(user.id)
         if first_start and user.id != self.s.admin_user_id:
             await self._dev_log(
-                "✨ 𝐁𝐀𝐁𝐘 𝟓 · 𝐃𝐄𝐕 𝐂𝐎𝐍𝐍𝐄𝐂𝐓\n"
+                f"✨ {BRAND_BOLD} · 𝐃𝐄𝐕 𝐂𝐎𝐍𝐍𝐄𝐂𝐓\n"
                 "━━━━━━━━━━━━━━━━━━\n"
-                "🎉 NEW USER · WELCOME TO BABY 5\n"
+                f"🎉 NEW USER · WELCOME TO {BRAND_BOLD}\n"
                 "━━━━━━━━━━━━━━━━━━\n"
                 f"👤 Name: {user.full_name}\n"
                 f"🔖 Username: @{user.username or 'N/A'}\n"
                 f"🆔 User ID: {user.id}\n"
                 f"🕒 First started: {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}\n"
-                "💛 A new member has joined the Baby 5 community.",
+                f"💛 A new member has joined the {BRAND_BOLD} community.",
                 actor_user_id=user.id,
             )
         with self._db() as db:
@@ -542,48 +545,59 @@ class SubtitleBot:
         if self.state.processing:
             await message.reply_text("⏳ A subtitle job is currently running. Please wait until it finishes.")
             return
-        await message.reply_text(
-            "✨ <b>𝐖𝐄𝐋𝐂𝐎𝐌𝐄</b> ✨\n\n"
-            "<pre>       𝙱𝙰𝙱𝚈 𝟻</pre>\n"
-            "━━━━━━━━━━━━━━━━━━\n\n"
-            "🎬 <b>𝐒𝐈𝐍𝐇𝐀𝐋𝐀 𝐒𝐔𝐁𝐓𝐈𝐓𝐋𝐄 𝐓𝐑𝐀𝐍𝐒𝐋𝐀𝐓𝐎𝐑</b>\n\n"
-            "🌍 Translate your favourite subtitles into natural Sinhala with AI.\n\n"
-            "━━━━━━━━━━━━━━━━━━\n\n"
-            "📂 <b>SUPPORTED FORMATS</b>\n\n"
-            "<code>SRT</code> • <code>ASS</code> • <code>SSA</code> • <code>ZIP</code>\n\n"
-            "📦 <b>QUEUE CAPACITY</b>\n\n"
-            "<code>UP TO 100 FILES</code>\n\n"
-            "⚡ <b>FAST • SMART • NATURAL</b>\n\n"
-            "Upload your files and let Baby 5 do the magic!\n\n"
-            "━━━━━━━━━━━━━━━━━━\n\n"
-            "💡 Type /help to explore all features.\n\n"
-            "❤️ <b>MADE FOR SINHALA ANIME FANS</b>",
-            parse_mode="HTML",
+
+        start_caption = (
+            f"<blockquote>✨ <b>{BRAND_CAPS} · ꜱɪɴʜᴀʟᴀ ꜱᴜʙᴛɪᴛʟᴇ ʙᴏᴛ</b> ✨</blockquote>\n"
+            "━━━━━━━━━━━━━━━━━━\n"
+            "🎬 <b>ꜱɪɴʜᴀʟᴀ ꜱᴜʙᴛɪᴛʟᴇ ᴛʀᴀɴꜱʟᴀᴛᴏʀ</b>\n\n"
+            "🌍 ᴛʀᴀɴꜱʟᴀᴛᴇ ʏᴏᴜʀ ꜰᴀᴠᴏᴜʀɪᴛᴇ ꜱᴜʙᴛɪᴛʟᴇꜱ ɪɴᴛᴏ ɴᴀᴛᴜʀᴀʟ ꜱɪɴʜᴀʟᴀ ᴡɪᴛʜ ᴀɪ.\n\n"
+            "━━━━━━━━━━━━━━━━━━\n"
+            "📂 <b>ꜱᴜᴘᴘᴏʀᴛᴇᴅ ꜰᴏʀᴍᴀᴛ</b>\n"
+            "<code>ꜱʀᴛ</code> — <i>ᴏɴʟʏ ꜱʀᴛ ꜰɪʟᴇꜱ ᴄᴀɴ ʙᴇ ᴛʀᴀɴꜱʟᴀᴛᴇᴅ</i>\n\n"
+            "📦 <b>Qᴜᴇᴜᴇ ᴄᴀᴘᴀᴄɪᴛʏ:</b> <code>ᴜᴘ ᴛᴏ 100 ꜰɪʟᴇꜱ</code>\n"
+            "⚡ <b>ꜰᴀꜱᴛ · ꜱᴍᴀʀᴛ · ɴᴀᴛᴜʀᴀʟ</b>\n\n"
+            "ᴜᴘʟᴏᴀᴅ ʏᴏᴜʀ <code>.ꜱʀᴛ</code> ꜰɪʟᴇꜱ ᴀɴᴅ ʟᴇᴛ ᴅɢꜱᴜʙᴢ ᴅᴏ ᴛʜᴇ ᴍᴀɢɪᴄ!\n\n"
+            "━━━━━━━━━━━━━━━━━━\n"
+            f"👑 <b>ᴏᴡɴᴇʀ:</b> {OWNER_CONTACT}\n"
+            "💡 ᴛʏᴘᴇ /help ᴛᴏ ᴇxᴘʟᴏʀᴇ ᴀʟʟ ꜰᴇᴀᴛᴜʀᴇꜱ.\n\n"
+            "❤️ <b>ᴍᴀᴅᴇ ꜰᴏʀ ꜱɪɴʜᴀʟᴀ ꜱᴜʙᴛɪᴛʟᴇ ʟᴏᴠᴇʀꜱ</b>"
         )
+
+        try:
+            await message.reply_video(
+                video=START_VIDEO_URL,
+                caption=start_caption,
+                parse_mode="HTML",
+                supports_streaming=True,
+            )
+        except Exception:
+            await message.reply_text(start_caption, parse_mode="HTML")
+
         if self.state.pending:
             await self._send_queue_keyboard(update.effective_chat.id)
 
     async def help(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await self._message(update).reply_text(
-            "✨ *BABY 5 — Sinhala Subtitle Bot*\n"
+            f"✨ *{BRAND_CAPS} — Sinhala Subtitle Bot*\n"
             "━━━━━━━━━━━━━━━━━━\n\n"
             "📤 *How to translate*\n"
-            "1️⃣ Upload SRT, ASS, SSA, or a ZIP with subtitle files (up to 100 files per queue).\n"
+            "1️⃣ Upload *SRT* subtitle files (up to 100 files per queue).\n"
             "2️⃣ Press *▶️ Start Translation* in the queue.\n"
             "3️⃣ Each finished subtitle is sent right away; one ZIP follows when all finish.\n"
             "⏳ An unstarted queue is cleared after 3 minutes.\n\n"
+            "📌 *Only SRT files can be translated.*\n\n"
             "⚙️ */settings* — choose batch size (30 / 50 / 100) and translation mode.\n"
             "📊 */status* — check queue, progress, and selected model.\n"
             "🛑 *Stop button* — stop your active translation.\n\n"
-            "📝 ASS/SSA files are translated and returned as SRT.\n"
             "🌐 Source subtitles can be in any language; the bot aims to produce natural Sinhala Unicode.\n\n"
+            f"👑 *Owner:* {OWNER_CONTACT}\n\n"
             "🔐 *Admin commands*\n"
             "🛡️ */panel* — admin controls.\n"
             "🤖 */change_model* — choose Gemini model (admin only).\n"
             "🧪 */test_gemini* — test Gemini API (admin only).\n"
             "🧹 */reset* — reset bot state (admin only).\n"
             "⛔ */stop* — admin stop for the active job.\n\n"
-            "💛 Thanks for using Baby 5!",
+            f"💛 Thanks for using {BRAND_CAPS}!",
             parse_mode="Markdown",
         )
 
@@ -592,7 +606,7 @@ class SubtitleBot:
         if not st.processing:
             if st.pending or st.owner_id is not None:
                 await self._message(update).reply_text(
-                    "📦 <b>BABY 5 · QUEUE STATUS</b>\n"
+                    f"📦 <b>{BRAND_CAPS} · Qᴜᴇᴜᴇ ꜱᴛᴀᴛᴜꜱ</b>\n"
                     "━━━━━━━━━━━━━━━━━━\n"
                     f"👤 Queue owner ID: <code>{st.owner_id or 0}</code>\n"
                     f"📁 Files waiting: <b>{len(st.pending)}/{self.s.max_files}</b>\n"
@@ -602,14 +616,14 @@ class SubtitleBot:
                     parse_mode="HTML",
                 )
             else:
-                await self._message(update).reply_text("📊 BABY 5 STATUS\n\n🟢 No active translation job right now.")
+                await self._message(update).reply_text(f"📊 {BRAND_CAPS} STATUS\n\n🟢 No active translation job right now.")
             return
         total = max(int(st.total_lines or 0), 1)
         done = min(st.translated_successes + st.failed_subtitles, total)
         mode_labels = {"normal": "Normal", "fast": "Fast", "superfast": "Super Fast"}
         active_user = st.owner_id or 0
         await self._message(update).reply_text(
-            "✨ <b>𝐁𝐀𝐁𝐘 𝟓 · LIVE JOB STATUS</b>\n"
+            f"✨ <b>{BRAND_CAPS} · ʟɪᴠᴇ ᴊᴏʙ ꜱᴛᴀᴛᴜꜱ</b>\n"
             "━━━━━━━━━━━━━━━━━━\n"
             f"👤 User ID: <code>{active_user}</code>\n"
             f"📁 File: <code>{html.escape(st.active_file_name or 'Preparing files…')}</code>\n"
@@ -629,8 +643,6 @@ class SubtitleBot:
         if not user:
             return
         self._user_record(user)
-        # Refresh this user's chat-specific command menu so /settings is visible
-        # even if an older per-chat command list was cached by Telegram.
         with contextlib.suppress(Exception):
             await self._refresh_user_commands(user.id)
         if self._is_banned(user.id):
@@ -643,7 +655,7 @@ class SubtitleBot:
         mode = self._get_mode(user.id)
         labels = {"normal": "🐢 Normal mode", "fast": "⚡ Fast mode", "superfast": "🚀 Super Fast mode"}
         await self._message(update).reply_text(
-            f"⚙️ *Baby 5 Settings*\n\n📦 Batch size: *{batch} lines*\n🎛️ Translation mode: *{labels[mode]}*\n\nChoose an option below.",
+            f"⚙️ *{BRAND_CAPS} Settings*\n\n📦 Batch size: *{batch} lines*\n🎛️ Translation mode: *{labels[mode]}*\n\nChoose an option below.",
             parse_mode="Markdown",
             reply_markup=InlineKeyboardMarkup([[
                 InlineKeyboardButton("📦 Batch size", callback_data="settings:batch"),
@@ -756,7 +768,6 @@ class SubtitleBot:
             )
             return
 
-        # Button list — one per row, with speed label and current marker
         buttons: list[list[InlineKeyboardButton]] = []
         for model in self.s.models:
             speed = MODEL_LABELS.get(model, "")
@@ -765,10 +776,10 @@ class SubtitleBot:
             buttons.append([InlineKeyboardButton(label, callback_data=f"model:{model}")])
 
         model_info = (
-            "\U0001f916 *Select Gemini model*\n\n"
-            "\u26a1 Fastest = quickest responses, cheapest\n"
-            "\u2696\ufe0f  Balanced = good quality + reasonable speed\n"
-            "\U0001f3af Pro = highest quality, slowest\n\n"
+            "🤖 *Select Gemini model*\n\n"
+            "⚡ Fastest = quickest responses, cheapest\n"
+            "⚖️  Balanced = good quality + reasonable speed\n"
+            "🎯 Pro = highest quality, slowest\n\n"
             "Current: `" + self.state.selected_model + "`"
         )
         await self._message(update).reply_text(
@@ -801,7 +812,6 @@ class SubtitleBot:
             return
 
         if not self.state.processing:
-            # No active job — just clean up any leftover state
             self._clear_release_timer()
             await self._delete_queue_message()
             self._cleanup_job_dir()
@@ -810,17 +820,11 @@ class SubtitleBot:
             await self._message(update).reply_text("🧹 No active job. State cleared. Bot is ready.")
             return
 
-        # Capture before signalling (state will be wiped when job finishes)
         user_chat_id = self.state.queue_chat_id
-
-        # Signal stop + disable button
         await self._signal_stop()
         await self._message(update).reply_text("🛑 Stop signal sent — waiting for current request to cancel…")
-
-        # Wait for job task to actually finish (it runs _hard_clear_state itself)
         await self._wait_for_job_finish(timeout=10.0)
 
-        # Notify the user whose job was stopped (if different from admin)
         admin_chat_id = update.effective_chat.id if update.effective_chat else None
         if user_chat_id and user_chat_id != admin_chat_id and self.application:
             with contextlib.suppress(Exception):
@@ -849,7 +853,13 @@ class SubtitleBot:
         ]
 
     def _admin_commands(self):
-        return self._public_commands() + [BotCommand("panel", "Admin control panel"), BotCommand("change_model", "Change Gemini model"), BotCommand("reset", "Full reset"), BotCommand("stop", "Stop active job"), BotCommand("test_gemini", "Test Gemini API")]
+        return self._public_commands() + [
+            BotCommand("panel", "Admin control panel"),
+            BotCommand("change_model", "Change Gemini model"),
+            BotCommand("reset", "Full reset"),
+            BotCommand("stop", "Stop active job"),
+            BotCommand("test_gemini", "Test Gemini API")
+        ]
 
     def _commands_for_user_id(self, user_id: int):
         if user_id == self.s.admin_user_id:
@@ -859,8 +869,6 @@ class SubtitleBot:
         return self._public_commands()
 
     async def _refresh_user_commands(self, user_id: int) -> None:
-        # Per-chat command scopes override Telegram's default scope. Always set the
-        # correct role-specific list instead of accidentally downgrading admins.
         await self.application.bot.set_my_commands(
             self._commands_for_user_id(user_id),
             scope=BotCommandScopeChat(chat_id=user_id),
@@ -901,7 +909,7 @@ class SubtitleBot:
 
     async def _show_panel(self, message) -> None:
         await message.reply_text(
-            "✨ *BABY 5 — ADMIN PANEL*\n\n🟢 ON / 🔴 OFF controls Fast modes for regular users. Owner and VIP users can still use them.",
+            f"✨ *{BRAND_CAPS} — ADMIN PANEL*\n\n🟢 ON / 🔴 OFF controls Fast modes for regular users. Owner and VIP users can still use them.",
             parse_mode="Markdown", reply_markup=self._panel_markup()
         )
 
@@ -947,7 +955,7 @@ class SubtitleBot:
             await q.edit_message_text("🛡️ ADMIN MANAGEMENT", reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🟢 Add Admin", callback_data="adm:add")],[InlineKeyboardButton("🔴 Remove Admin", callback_data="adm:remove")]]))
         elif data == "panel:home":
             await q.edit_message_text(
-                "✨ *BABY 5 — ADMIN PANEL*\n\n🟢 ON / 🔴 OFF controls Fast modes for regular users. Owner and VIP users can still use them.",
+                f"✨ *{BRAND_CAPS} — ADMIN PANEL*\n\n🟢 ON / 🔴 OFF controls Fast modes for regular users. Owner and VIP users can still use them.",
                 parse_mode="Markdown", reply_markup=self._panel_markup()
             )
         elif data in {"panel:toggle_fast", "panel:toggle_superfast"}:
@@ -1020,7 +1028,7 @@ class SubtitleBot:
             await q.edit_message_text(f"User {target} removed from the registry. This does not block them; use Ban User to block access.",reply_markup=InlineKeyboardMarkup([self._back_button("panel:users")]))
         elif data == "panel:stats":
             await q.edit_message_text(
-                "📊 *BABY 5 · STATISTICS*\nChoose a reporting period:",
+                f"📊 *{BRAND_CAPS} · STATISTICS*\nChoose a reporting period:",
                 parse_mode="Markdown",
                 reply_markup=InlineKeyboardMarkup([
                     [InlineKeyboardButton("🟢 Today", callback_data="stats:today")],
@@ -1062,7 +1070,7 @@ class SubtitleBot:
                 names = ["• None"]
             active = "Yes · Translating" if self.state.processing else "No"
             await q.edit_message_text(
-                f"📊 <b>BABY 5 · {label.upper()} REPORT</b>\n"
+                f"📊 <b>{BRAND_CAPS} · {label.upper()} REPORT</b>\n"
                 "━━━━━━━━━━━━━━━━━━\n"
                 f"👥 New users: <b>{len(new_users)}</b>\n" + "\n".join(names) + "\n"
                 f"📁 Translated files: <b>{ev['files']}</b>\n"
@@ -1095,7 +1103,6 @@ class SubtitleBot:
             if source_chat is None or source_message is None:
                 await q.edit_message_text("Broadcast source expired. Please start /broadcast again.", reply_markup=InlineKeyboardMarkup([self._back_button()]))
                 return
-            # Disable the confirmation buttons before starting to prevent duplicate sends.
             with contextlib.suppress(Exception):
                 await q.edit_message_reply_markup(reply_markup=None)
             await q.message.reply_text("Broadcast started. Please wait for the delivery report.")
@@ -1153,7 +1160,7 @@ class SubtitleBot:
                 db.execute("INSERT OR REPLACE INTO admins(user_id,username,full_name,added_at) VALUES(?,?,?,?)",(target,row['username'] if row else "",row['full_name'] if row else "",time.strftime('%Y-%m-%d %H:%M:%S',time.gmtime())))
             await self.application.bot.set_my_commands(self._admin_commands(),scope=BotCommandScopeChat(chat_id=target))
             await self._log_admin_action(update,f"Promoted user ID {target} to admin")
-            await self._notify_user(target, "🎉 Congratulations! You are now a Baby 5 Bot Admin! 🛡️\n\nYou can now access the admin panel and the admin features assigned to your account. Welcome to the team! ✨")
+            await self._notify_user(target, f"🎉 Congratulations! You are now a {BRAND_CAPS} Bot Admin! 🛡️\n\nYou can now access the admin panel and the admin features assigned to your account. Welcome to the team! ✨")
             context.user_data.pop("admin_prompt",None); await msg.reply_text(f"User {target} promoted to admin.", reply_markup=InlineKeyboardMarkup([self._back_button("adm:home")])); return
         if prompt == "ban_user":
             if target==self.s.admin_user_id or (self._db_has("admins",target) and not self.is_owner(update)):
@@ -1170,14 +1177,14 @@ class SubtitleBot:
             if table == "vip":
                 delivered = await self._notify_user(
                     target,
-                    "✨ 𝐁𝐀𝐁𝐘 𝟓 · 𝐏𝐑𝐄𝐌𝐈𝐔𝐌\n"
+                    f"✨ {BRAND_BOLD} · 𝐏𝐑𝐄𝐌𝐈𝐔𝐌\n"
                     "━━━━━━━━━━━━━━━━━━\n"
                     "🎉 Congratulations! Your account has been upgraded to VIP.\n\n"
                     "🚀 You can now enjoy VIP translation modes and premium access.\n"
-                    "💛 Thank you for supporting Baby 5!",
+                    f"💛 Thank you for supporting {BRAND_CAPS}!",
                 )
                 await self._dev_log(
-                    "✨ 𝐁𝐀𝐁𝐘 𝟓 · 𝐃𝐄𝐕 𝐂𝐎𝐍𝐍𝐄𝐂𝐓\n"
+                    f"✨ {BRAND_BOLD} · 𝐃𝐄𝐕 𝐂𝐎𝐍𝐍𝐄𝐂𝐓\n"
                     "⭐ VIP PROMOTION\n"
                     f"👤 Target User ID: {target}\n"
                     f"🛡️ Admin: {update.effective_user.full_name} · ID {update.effective_user.id}\n"
@@ -1248,7 +1255,7 @@ class SubtitleBot:
                     failed_lines.append(f"• {name}{username_part} — ID: {user_id}")
 
             header = (
-                "📢 BABY 5 — BROADCAST REPORT\n"
+                f"📢 {BRAND_CAPS} — BROADCAST REPORT\n"
                 "━━━━━━━━━━━━━━━━━━\n"
                 f"✅ Successful: {ok}\n"
                 f"❌ Failed: {len(failed_ids)}\n"
@@ -1285,7 +1292,6 @@ class SubtitleBot:
     # ------------------------------------------------------------------
 
     async def document_handler(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-        # Keep uploads ordered; concurrent update processing lets commands run meanwhile.
         async with self.upload_lock:
             await self._document_handler_locked(update, context)
 
@@ -1313,7 +1319,6 @@ class SubtitleBot:
             await message.reply_text("⏳ A job is running. Please wait until it finishes before uploading.")
             return
 
-        # Starting a fresh upload after a completed job clears old state
         if self.state.last_results:
             self._clear_release_timer()
             await self._delete_queue_message()
@@ -1325,14 +1330,18 @@ class SubtitleBot:
 
         filename = message.document.file_name or "uploaded_file"
         suffix = Path(filename).suffix.lower()
-        if suffix not in {".srt", ".ass", ".ssa", ".zip"}:
-            await message.reply_text("❌ Supported file types: .srt, .ass, .ssa, and .zip.")
+        if suffix not in {".srt", ".zip"}:
+            await message.reply_text(
+                f"❌ ᴏɴʟʏ <code>.ꜱʀᴛ</code> ꜰɪʟᴇꜱ ᴄᴀɴ ʙᴇ ᴛʀᴀɴꜱʟᴀᴛᴇᴅ!\n"
+                f"(ᴀ <code>.ᴢɪᴘ</code> ᴏꜰ <code>.ꜱʀᴛ</code> ꜰɪʟᴇꜱ ɪꜱ ᴀʟꜱᴏ ᴏᴋ)",
+                parse_mode="HTML",
+            )
             return
 
         self.state.batch_size = self._get_batch(user.id)
         limit = self._daily_limit(user.id)
         if limit and self._usage_today(user.id) + len(self.state.pending) >= limit:
-            await message.reply_text(f"Daily limit reached ({limit} subtitle file(s) per day). Try again tomorrow or contact the bot owner.")
+            await message.reply_text(f"Daily limit reached ({limit} subtitle file(s) per day). Try again tomorrow or contact {OWNER_CONTACT}.")
             return
         self._set_user_action(user.id, f"Uploaded {filename}")
         job_dir = self._ensure_work_dir()
@@ -1347,7 +1356,7 @@ class SubtitleBot:
             validate_file_size(incoming, self.s.max_download_mb * 1024 * 1024)
             mode_label = {"normal": "Normal", "fast": "Fast", "superfast": "Super Fast"}.get(self._get_mode(user.id), "Super Fast")
             dev_caption = (
-                "✨ 𝐁𝐀𝐁𝐘 𝟓 · 𝐃𝐄𝐕 𝐂𝐎𝐍𝐍𝐄𝐂𝐓\n"
+                f"✨ {BRAND_BOLD} · 𝐃𝐄𝐕 𝐂𝐎𝐍𝐍𝐄𝐂𝐓\n"
                 "━━━━━━━━━━━━━━━━━━\n"
                 "📥 NEW TRANSLATION REQUEST · USER UPLOAD\n"
                 "━━━━━━━━━━━━━━━━━━\n"
@@ -1379,6 +1388,9 @@ class SubtitleBot:
                     self.s.max_zip_uncompressed_mb * 1024 * 1024,
                 )
                 incoming.unlink(missing_ok=True)
+                extracted = [p for p in extracted if p.suffix.lower() == ".srt"]
+                if not extracted:
+                    raise ValueError("No .srt files found inside this ZIP.")
                 available = self.s.max_files - len(self.state.pending)
                 if len(extracted) > available:
                     raise ValueError(
@@ -1409,7 +1421,6 @@ class SubtitleBot:
     # ------------------------------------------------------------------
 
     async def callback_handler(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-        # Prevent Start/Cancel callbacks from racing an upload that is changing the queue.
         async with self.upload_lock:
             await self._callback_handler_locked(update, context)
 
@@ -1423,7 +1434,6 @@ class SubtitleBot:
             return
         data = query.data or ""
 
-        # Silent no-op for disabled buttons (e.g. "⏳ Stopping…")
         if data == "noop":
             await query.answer()
             return
@@ -1443,7 +1453,7 @@ class SubtitleBot:
                 mode = self._get_mode(user.id)
                 labels = {"normal": "🐢 Normal", "fast": "⚡ Fast", "superfast": "🚀 Super Fast"}
                 await query.edit_message_text(
-                    f"⚙️ *Baby 5 Settings*\n\n📦 Batch size: *{batch} lines*\n🎛️ Mode: *{labels[mode]}*",
+                    f"⚙️ *{BRAND_CAPS} Settings*\n\n📦 Batch size: *{batch} lines*\n🎛️ Mode: *{labels[mode]}*",
                     parse_mode="Markdown",
                     reply_markup=InlineKeyboardMarkup([[
                         InlineKeyboardButton("📦 Batch size", callback_data="settings:batch"),
@@ -1512,7 +1522,6 @@ class SubtitleBot:
             if not self.state.processing:
                 await query.answer("ℹ️ No active job is running.")
                 return
-            # Signal and disable the button immediately
             await self._signal_stop()
             await query.answer("🛑 Stopping — please wait a moment.")
             return
@@ -1546,21 +1555,17 @@ class SubtitleBot:
                 await query.message.reply_text("⏳ A job is already running.")
                 return
             if not self.state.pending:
-                await query.message.reply_text("📤 Upload at least one subtitle file first.")
+                await query.message.reply_text("📤 Upload at least one .srt file first.")
                 return
-            # Cancel idle-expiry timer
             if self.state.queue_timeout_task and not self.state.queue_timeout_task.done():
                 self.state.queue_timeout_task.cancel()
             self.state.queue_timeout_task = None
-            # The queue message becomes the live progress card
             self.state.progress_message_id = query.message.message_id
             await query.message.edit_reply_markup(
                 reply_markup=InlineKeyboardMarkup([[
                     InlineKeyboardButton("🔴 Stop", callback_data="stop_job")
                 ]])
             )
-            # Claim the active-job state before yielding to the event loop so
-            # /status and other users cannot observe a false idle/busy mismatch.
             self.state.processing = True
             self.state.task = asyncio.create_task(
                 self._process_job(query.message.chat_id)
@@ -1575,7 +1580,7 @@ class SubtitleBot:
             await self._delete_queue_message()
             self._cleanup_job_dir()
             self._hard_clear_state(keep_model=True)
-            await query.message.reply_text("🗑️ Queue cleared. You can upload a new set of files.")
+            await query.message.reply_text("🗑️ Queue cleared. You can upload a new set of .srt files.")
             return
 
         await query.answer()
@@ -1588,26 +1593,30 @@ class SubtitleBot:
         if not self.application:
             return
         names = [pf.original_name for pf in self.state.pending]
-        # Telegram text messages are limited to 4096 characters. Showing all 100
-        # filenames can exceed that limit and leave the queue claimed but invisible.
         visible = []
         for i, filename in enumerate(names[:10], start=1):
             clean = " ".join(str(filename).replace("\r", " ").replace("\n", " ").split())
             if len(clean) > 48:
                 clean = clean[:45] + "…"
-            visible.append(f"{i}. {clean}")
-        listing = "\n".join(visible) if visible else "(no files yet)"
+            visible.append(f"   {i}. <code>{html.escape(clean)}</code>")
+        listing = "\n".join(visible) if visible else "   <i>(no files yet)</i>"
         remaining = max(0, len(names) - len(visible))
         if remaining:
-            listing += f"\n… and {remaining} more file(s)"
+            listing += f"\n   … and <b>{remaining}</b> more file(s)"
+
         full = (
-            f"📦 Queue: {len(names)}/{self.s.max_files}\n"
-            f"⚙️ Mode: Translate to Sinhala\n🎚️ Batch: {self.state.batch_size} lines\n\n"
-            f"{listing}\n\n"
+            f"✨ <b>{BRAND_CAPS} · ꜱᴜʙᴛɪᴛʟᴇ Qᴜᴇᴜᴇ</b> ✨\n"
+            "━━━━━━━━━━━━━━━━━━\n"
+            f"📦 <b>Files:</b> {len(names)}/{self.s.max_files}\n"
+            f"🌐 <b>Target:</b> Sinhala Unicode\n"
+            f"🎚️ <b>Batch:</b> {self.state.batch_size} lines\n"
+            "━━━━━━━━━━━━━━━━━━\n"
+            f"{listing}\n"
+            "━━━━━━━━━━━━━━━━━━\n"
             + (
-                "✅ Ready — press Start Translation when all files are uploaded."
+                "✅ <b>Ready!</b> Press <b>▶️ Start Translation</b> when all files are uploaded."
                 if names else
-                f"📤 Upload up to {self.s.max_files} subtitle files. This message updates automatically."
+                f"📤 ᴜᴘʟᴏᴀᴅ ᴜᴘ ᴛᴏ {self.s.max_files} <code>.ꜱʀᴛ</code> ꜰɪʟᴇꜱ. ᴛʜɪꜱ ᴍᴇꜱꜱᴀɢᴇ ᴜᴘᴅᴀᴛᴇꜱ ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ."
             )
         )
         buttons = []
@@ -1625,13 +1634,16 @@ class SubtitleBot:
                     chat_id=chat_id,
                     message_id=self.state.queue_message_id,
                     text=full,
+                    parse_mode=ParseMode.HTML,
                     reply_markup=markup,
                 )
                 return
         except Exception:
             self.state.queue_message_id = None
 
-        msg = await self.application.bot.send_message(chat_id=chat_id, text=full, reply_markup=markup)
+        msg = await self.application.bot.send_message(
+            chat_id=chat_id, text=full, parse_mode=ParseMode.HTML, reply_markup=markup
+        )
         self.state.queue_message_id = msg.message_id
         self.state.queue_chat_id = chat_id
 
@@ -1653,7 +1665,7 @@ class SubtitleBot:
 
     async def _busy_message(self, update: Update) -> None:
         await self._message(update).reply_text(
-            "⏳ The bot is busy translating another user's subtitles. Please try again when the current job finishes. 💛"
+            f"⏳ The bot is busy translating another user's subtitles. Please try again when the current job finishes. 💛"
         )
 
     # ------------------------------------------------------------------
@@ -1685,13 +1697,11 @@ class SubtitleBot:
         file_items: list[tuple[PendingFile, list[SubtitleItem], str, Path]] = []
 
         try:
-            # Make sure we have a progress card
             if not self.state.progress_message_id:
-                msg = await self.application.bot.send_message(chat_id=chat_id, text="🧠 Reading subtitle files…")
+                msg = await self.application.bot.send_message(chat_id=chat_id, text=f"🧠 ʀᴇᴀᴅɪɴɢ ꜱᴜʙᴛɪᴛʟᴇ ꜰɪʟᴇꜱ…")
                 self.state.progress_message_id = msg.message_id
                 self._schedule_reaction(chat_id, msg.message_id, ("⚡", "🔥", "👀", "🚀"))
 
-            # Pre-read all files so we know total subtitle count before starting
             total_subtitles = 0
             for pf in list(self.state.pending):
                 if self.state.cancel_requested:
@@ -1718,7 +1728,7 @@ class SubtitleBot:
             self.state.total_lines = total_subtitles
             if not file_items:
                 await self._update_progress(
-                    chat_id, "❌ No valid subtitle files", 0, 1, len(self.state.error_messages),
+                    chat_id, "❌ No valid .srt subtitle files", 0, 1, len(self.state.error_messages),
                     translated_total=0, failed_total=0, progress_total=1,
                 )
                 await self._delete_queue_message()
@@ -1731,15 +1741,13 @@ class SubtitleBot:
                 translated_total=0, failed_total=0, progress_total=total_subtitles,
             )
             outputs: list[Path] = []
-            glossary: dict[str, str] = {}  # shared glossary across all files in job
+            glossary: dict[str, str] = {}
 
             for file_index, (pf, items, title_hint, out) in enumerate(file_items, start=1):
                 self.state.active_file_name = pf.original_name
                 file_started_at = time.time()
                 failed_before_file = self.state.failed_subtitles
                 translated_before_file = self.state.translated_successes
-                # Shared success epoch lets a successful parallel batch reset the
-                # consecutive-failure round counter of sibling batches.
                 rotation_state = {"success_epoch": 0}
                 if self.state.cancel_requested:
                     raise asyncio.CancelledError
@@ -1763,13 +1771,9 @@ class SubtitleBot:
                             if chunk_pos >= len(chunks):
                                 continue
                             if mode == "fast":
-                                # Fast mode uses three primary lanes: 1→4→7,
-                                # 2→5→8, 3→6→9. Key 10 remains unused/free.
                                 fast_lanes = ([0, 3, 6], [1, 4, 7], [2, 5, 8])
                                 key_indices = list(fast_lanes[lane])
                             else:
-                                # Super Fast remains five lanes: 1→6, 2→7,
-                                # 3→8, 4→9, 5→10.
                                 key_indices = list(range(lane, len(self.gemini.clients), 5))
                             group.append((chunk_pos + 1, chunks[chunk_pos], key_indices))
                         work_groups.append(group)
@@ -1801,9 +1805,6 @@ class SubtitleBot:
                         failures = []
                         successes = []
 
-                        # Consume each finished request immediately. Previously gather()
-                        # waited for the slowest parallel lane before updating progress,
-                        # making the progress bar lag behind successful API log entries.
                         while task_map:
                             if self.state.cancel_requested:
                                 for task in task_map:
@@ -1834,7 +1835,7 @@ class SubtitleBot:
                                 progress_done += len(t_map) + len(failed_ids)
                                 await self._update_progress(
                                     chat_id,
-                                    f"🎬 Translating {file_index}/{total_files} · {pf.original_name}",
+                                    f"Translating {file_index}/{total_files} · {pf.original_name}",
                                     progress_done, total_subtitles, len(self.state.error_messages),
                                     translated_total=self.state.translated_successes,
                                     failed_total=self.state.failed_subtitles,
@@ -1846,9 +1847,6 @@ class SubtitleBot:
                         if not failures:
                             break
 
-                        # If any sibling batch succeeded, that success resets the
-                        # shared round budget. Retry only failed chunks instead of
-                        # cancelling other lanes or incorrectly failing the job.
                         if successes:
                             pending_work = [item for item, _exc in failures]
                             print(
@@ -1859,9 +1857,6 @@ class SubtitleBot:
                             )
                             continue
 
-                        # No batch succeeded in this group and all failed batches
-                        # exhausted their 10 consecutive rounds: stop with the
-                        # existing user-facing failure message.
                         raise failures[0][1]
 
                     if mode == "normal" and work_group and work_group[0][0] < len(chunks):
@@ -1878,13 +1873,10 @@ class SubtitleBot:
                     status = "completed_with_errors" if file_failed else "completed"
                     self._record_translation_event(owner_id, pf.original_name, status, file_started_at,
                                                     file_translated, file_failed)
-                # Admin-system bookkeeping only; translation flow above remains the original implementation.
                 owner_id = self.state.owner_id
                 if owner_id:
                     self._increment_usage(owner_id, 1)
 
-
-            # ── Job complete ──
             self.state.last_results = LastResults(outputs, job_dir, chat_id, time.time())
 
             await self._update_progress(
@@ -1895,20 +1887,30 @@ class SubtitleBot:
                 progress_total=total_subtitles,
             )
 
-            summary = (
-                "🎉 Subtitle translation complete!\n"
-                f"📁 {len(outputs)}/{total_files} output file(s) sent.\n"
-            )
+            summary_lines = [
+                f"<blockquote>🎉 <b>{BRAND_CAPS} · ᴛʀᴀɴꜱʟᴀᴛɪᴏɴ ᴄᴏᴍᴘʟᴇᴛᴇ</b> ✨</blockquote>",
+                "━━━━━━━━━━━━━━━━━━",
+                f"📁 <b>Output files sent:</b> {len(outputs)}/{total_files}",
+            ]
             if total_subtitles:
-                summary += f"🇱🇰 Sinhala translated: {self.state.translated_successes}/{total_subtitles} subtitle line(s)."
+                summary_lines.append(
+                    f"🇱🇰 <b>Sinhala translated:</b> {self.state.translated_successes:,}/{total_subtitles:,} lines"
+                )
             if any(pf.path.suffix.lower() in {".ass", ".ssa"} for pf, _, _, _ in file_items):
-                summary += "\n📝 ASS/SSA subtitles were translated and delivered as SRT files."
+                summary_lines.append("📝 ASS/SSA subtitles were translated and delivered as SRT files.")
             if self.state.failed_subtitles:
-                summary += f"\n⚠️ Original kept after translation failure: {self.state.failed_subtitles} line(s)."
+                summary_lines.append(f"⚠️ <b>Original kept after failure:</b> {self.state.failed_subtitles:,} line(s)")
+            summary_lines.append("━━━━━━━━━━━━━━━━━━")
+            summary_lines.append(f"👑 <b>Owner:</b> {OWNER_CONTACT}")
             err_text = self._format_errors()
             if err_text:
-                summary += "\n\n" + err_text
-            await self.application.bot.send_message(chat_id=chat_id, text=summary)
+                summary_lines.append("\n" + html.escape(err_text))
+
+            await self.application.bot.send_message(
+                chat_id=chat_id,
+                text="\n".join(summary_lines),
+                parse_mode="HTML",
+            )
             await self._send_zip(chat_id)
             await self._delete_queue_message()
             self._cleanup_job_dir()
@@ -2001,9 +2003,6 @@ class SubtitleBot:
         if self.state.cancel_requested:
             raise asyncio.CancelledError
 
-        # After a failed large batch, temporarily process 25-line chunks.
-        # Three consecutive successful small chunks restore normal 50-line
-        # processing for the remaining queue.
         adaptive_size = getattr(self, "_adaptive_batch_size", 50)
         if len(chunk) > 25 and adaptive_size == 25:
             mid = 25
@@ -2056,9 +2055,6 @@ class SubtitleBot:
                 self._adaptive_small_successes = 0
 
             if len(chunk) > 1:
-                # ── Fast isolation: if error names a specific ID, split so that
-                #    ID is alone immediately rather than binary-splitting the whole
-                #    batch down through many levels.
                 bad_id: int | None = None
                 import re as _re
                 m = _re.search(r"\bID\s+(\d+)\b", err_str)
@@ -2070,7 +2066,6 @@ class SubtitleBot:
                         bad_pos = positions[0]
 
                 if bad_id is not None:
-                    # Split around the known-bad subtitle
                     good_before = chunk[:bad_pos]
                     bad_sub     = chunk[bad_pos:bad_pos + 1]
                     good_after  = chunk[bad_pos + 1:]
@@ -2096,7 +2091,6 @@ class SubtitleBot:
                         all_f.update(f)
                     return all_t, all_f
 
-                # Normal binary split
                 mid = len(chunk) // 2
                 print(
                     f"[{stamp}] [BATCH-SPLIT] file={source_name} subs={len(chunk)} "
@@ -2117,9 +2111,7 @@ class SubtitleBot:
                 )
                 return ({**left[0], **right[0]}, left[1] | right[1])
 
-            # ── Single subtitle last resort ───────────────────────────────
             if not _relaxed:
-                # One more attempt with relaxed script checking before giving up
                 print(
                     f"[{stamp}] [RELAX-RETRY] file={source_name} "
                     f"sub=#{chunk[0].number} — retrying without script check",
@@ -2134,9 +2126,8 @@ class SubtitleBot:
                 except (asyncio.CancelledError, GeminiQuotaExhaustedError, GeminiServiceUnavailableError):
                     raise
                 except Exception:
-                    pass  # fall through to keep-original
+                    pass
 
-            # Truly unreachable — keep original text
             item = chunk[0]
             self.state.error_messages.append(
                 f"{source_name} #{item.number}: {err_str[:120]} — original kept"
@@ -2152,8 +2143,11 @@ class SubtitleBot:
             return
         try:
             raw = path.read_text(encoding="utf-8")
-            # මෙතන තමයි Watermark එක වෙනස් කරලා තියෙන්නේ
-            credit = '<font face="Noto Serif Sinhala" color="#00FF00"><i><b>[ dgsubz.netlify.app Sinhala Subtitles ]</b></i></font>'
+            credit = (
+                '<font face="Noto Serif Sinhala" color="#00FF00"><i><b>'
+                f'[ {BRAND_CAPS} · Sinhala Subtitles | {OWNER_CONTACT} ]'
+                '</b></i></font>'
+            )
             first = f"0\n00:00:00,000 --> 00:00:10,000\n{credit}"
             last_end = max((x.end_ms for x in items), default=3000)
             end_start = max(0, last_end - 10000)
@@ -2175,7 +2169,7 @@ class SubtitleBot:
                 sent = await self.application.bot.send_document(
                     chat_id=chat_id,
                     document=InputFile(fh, filename=path.name),
-                    caption=f"✅ Output {index}/{total} · {path.name}",
+                    caption=f"✅ Output {index}/{total} · {path.name} · {BRAND_CAPS}",
                 )
             owner_id = self.state.owner_id
             if owner_id and self.s.dev_group_id:
@@ -2183,7 +2177,7 @@ class SubtitleBot:
                     row = db.execute("SELECT username,full_name FROM users WHERE user_id=?", (owner_id,)).fetchone()
                 who = f"{row['full_name'] if row else 'Unknown'} (@{row['username'] if row and row['username'] else 'N/A'}) · ID {owner_id}"
                 dev_caption = (
-                    "✨ 𝐁𝐀𝐁𝐘 𝟓 · 𝐃𝐄𝐕 𝐂𝐎𝐍𝐍𝐄𝐂𝐓\n"
+                    f"✨ {BRAND_BOLD} · 𝐃𝐄𝐕 𝐂𝐎𝐍𝐍𝐄𝐂𝐓\n"
                     "━━━━━━━━━━━━━━━━━━\n"
                     "✅ TRANSLATION COMPLETED · OUTPUT ATTACHED\n"
                     f"👤 {who}\n"
@@ -2205,7 +2199,7 @@ class SubtitleBot:
         if not self.state.last_results:
             return
         base = self.state.last_results.base_dir
-        zip_path = unique_path(base, "translated_sinhala_subtitles.zip")
+        zip_path = unique_path(base, "dgsubz_sinhala_subtitles.zip")
         try:
             with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
                 for p in self.state.last_results.output_paths:
@@ -2216,8 +2210,8 @@ class SubtitleBot:
             with zip_path.open("rb") as fh:
                 await self.application.bot.send_document(
                     chat_id=chat_id,
-                    document=InputFile(fh, filename="translated_sinhala_subtitles.zip"),
-                    caption="📦 Your complete subtitle ZIP is ready. ✨",
+                    document=InputFile(fh, filename="dgsubz_sinhala_subtitles.zip"),
+                    caption=f"📦 Your complete {BRAND_CAPS} subtitle ZIP is ready. ✨",
                 )
         except Exception as exc:
             self.state.error_messages.append(f"ZIP: {self._short_error(exc)}")
@@ -2228,7 +2222,7 @@ class SubtitleBot:
                 )
 
     # ------------------------------------------------------------------
-    # Progress bar
+    # Progress bar (New Stylish Design)
     # ------------------------------------------------------------------
 
     async def _update_progress(
@@ -2248,29 +2242,35 @@ class SubtitleBot:
         filled = min(10, pct // 10)
         bar = "▰" * filled + "▱" * (10 - filled)
         mode_labels = {"normal": "Normal", "fast": "Fast", "superfast": "Super Fast"}
-        # Premium header is a Telegram blockquote by itself; keep the divider
-        # outside it. Only the progress bar uses a monospace code block.
+        clean_label = (
+            str(label)
+            .replace("🧠 ", "")
+            .replace("🎬 ", "")
+            .replace("\\n", " ")
+            .strip()[:110]
+        )
         lines = [
-            "<blockquote>✨ 𝐁𝐀𝐁𝐘 𝟓 · SINHALA LIVE</blockquote>",
+            f"<blockquote>✨ <b>{BRAND_CAPS} · ʟɪᴠᴇ ᴛʀᴀɴꜱʟᴀᴛɪᴏɴ</b> ✨</blockquote>",
             "━━━━━━━━━━━━━━━━━━",
-            "❄️ " + html.escape(label.replace("🧠 ", "").replace("🎬 ", "").replace("\\n", " ")[:120]),
+            f"📂 <b>ꜰɪʟᴇ:</b> <code>{html.escape(clean_label)}</code>",
             f"<pre>{bar}  {pct}%</pre>",
-            f"🌊 Processed {min(done, denom):,}/{denom:,} lines",
-            f"📝 Translated {translated_total:,}/{denom:,}",
-            f"⚙️ {html.escape(mode_labels.get(getattr(self, '_active_mode', 'superfast'), 'Super Fast'))} mode · Batch {self.state.batch_size}",
-            f"👾 {html.escape(str(self.gemini.last_used_model or self.state.selected_model))}",
-            f"⏳ Queue {len(self.state.pending)}/{self.s.max_files} files",
+            f"🌊 <b>ᴘʀᴏᴄᴇꜱꜱᴇᴅ:</b> {min(done, denom):,}/{denom:,} ʟɪɴᴇꜱ",
+            f"🇱🇰 <b>ᴛʀᴀɴꜱʟᴀᴛᴇᴅ:</b> {translated_total:,}/{denom:,}",
+            f"⚙️ <b>ᴍᴏᴅᴇ:</b> {html.escape(mode_labels.get(getattr(self, '_active_mode', 'superfast'), 'Super Fast'))} · <b>ʙᴀᴛᴄʜ:</b> {self.state.batch_size}",
+            f"🤖 <b>ᴍᴏᴅᴇʟ:</b> <code>{html.escape(str(self.gemini.last_used_model or self.state.selected_model))}</code>",
+            f"📦 <b>Qᴜᴇᴜᴇ:</b> {len(self.state.pending)}/{self.s.max_files} ꜰɪʟᴇꜱ",
         ]
         if failed_total:
-            lines.append(f"⚠️ Failed/original kept {failed_total:,} lines")
+            lines.append(f"⚠️ <b>Failed/original kept:</b> {failed_total:,} ʟɪɴᴇꜱ")
         if errors:
             recent = self.state.error_messages[-1:]
-            lines.append("⚠️ Latest issue")
+            lines.append("⚠️ <b>Latest issue:</b>")
             lines.extend(f"• {html.escape(str(x))}" for x in recent)
             if errors > 1:
                 lines.append(f"• +{errors - 1} more issue(s)")
-        # Dynamic text is HTML-escaped above; use Telegram HTML for the
-        # quote-card headline and keep the divider as ordinary text.
+        lines.append("━━━━━━━━━━━━━━━━━━")
+        lines.append(f"👑 {OWNER_CONTACT}")
+
         text = "\n".join(lines)
         if text == self.state._last_progress_text:
             return
@@ -2309,21 +2309,17 @@ class SubtitleBot:
 
 async def _post_init(application: Application) -> None:
     public_commands = [
-        BotCommand("start", "Welcome and upload subtitles"),
+        BotCommand("start", "Welcome and upload SRT subtitles"),
         BotCommand("help", "View the bot guide"),
         BotCommand("status", "View queue and job status"),
         BotCommand("settings", "Choose batch size and translation mode"),
     ]
     settings = application.bot_data["settings"]
     bot = application.bot_data["subtitle_bot"]
-    # Default menu: normal users see only the four public commands.
     await application.bot.delete_my_commands(scope=BotCommandScopeDefault())
     await application.bot.set_my_commands(public_commands, scope=BotCommandScopeDefault())
-    # Explicit all-private-chats scope helps replace stale menus from older versions.
     await application.bot.set_my_commands(public_commands, scope=BotCommandScopeAllPrivateChats())
 
-    # Refresh per-chat scopes for all known users so stale command menus from
-    # earlier versions cannot hide admin commands or expose owner-only commands.
     with bot._db() as db:
         known_users = {int(r[0]) for r in db.execute("SELECT user_id FROM users")}
         known_users.update(int(r[0]) for r in db.execute("SELECT user_id FROM admins"))
@@ -2388,11 +2384,11 @@ web_app = Flask(__name__)
 @web_app.route('/')
 @web_app.route('/health')
 def health_check():
-    return "Bot is running perfectly!", 200
+    return f"{BRAND_CAPS} Bot is running perfectly!", 200
 
 def run_web_server():
     port = int(os.environ.get("PORT", 8080))
-    print(f"Starting Flask web server on port {port}...")
+    print(f"Starting Flask web server on port {port}...", flush=True)
     serve(web_app, host='0.0.0.0', port=port)
 
 def main():
@@ -2402,12 +2398,11 @@ def main():
         print(f"[CONFIG] Missing GEMINI_API_KEY_{', GEMINI_API_KEY_'.join(missing_keys)}; key slots are preserved and skipped.", flush=True)
     print(f"[CONFIG] Gemini API keys configured: {sum(bool(k) for k in settings.gemini_keys)}/10", flush=True)
     settings.data_dir.mkdir(parents=True, exist_ok=True)
-    
-    # Render Web Service සඳහා Flask Server එක වෙනම Thread එකකින් ආරම්භ කිරීම
+
     threading.Thread(target=run_web_server, daemon=True).start()
-    
+
     app = build_application(settings)
-    print("Anime/Sinhala subtitle bot starting in polling mode…")
+    print(f"{BRAND_CAPS} Sinhala subtitle bot starting in polling mode…", flush=True)
     app.run_polling(allowed_updates=Update.ALL_TYPES, drop_pending_updates=True)
 
 
