@@ -24,9 +24,6 @@ from telegram import (
     InlineKeyboardButton, InlineKeyboardMarkup, InputFile, Update, ReactionTypeEmoji,
 )
 
-# Telegram Bot API supports actual inline-button styles: primary (blue),
-# success (green), and danger (red). Use api_kwargs for forward compatibility
-# with python-telegram-bot versions that do not expose `style` as a named arg.
 _TelegramInlineKeyboardButton = InlineKeyboardButton
 def InlineKeyboardButton(text, *args, **kwargs):
     callback_data = kwargs.get("callback_data")
@@ -78,6 +75,15 @@ START_VIDEO_URL = "https://res.cloudinary.com/divxgmr1g/video/upload/v1798426282
 OWNER_CONTACT = "@DasunTECH"
 BRAND_CAPS = "ᴅɢꜱᴜʙᴢ"
 BRAND_BOLD = "𝐃𝐆𝐒𝐔𝐁𝐙"
+
+# Watermark (shown in every translated SRT)
+WATERMARK_CREDIT = (
+    '<font face="Noto Serif Sinhala" color="#BF00FF"><i><b>[ ᴅɢꜱᴜʙᴢ</b></i></font> '
+    '<font color="#FFD700"><b>✦</b></font> '
+    '<font face="Noto Serif Sinhala" color="#FF69B4"><i><b>Sinhala Subtitles</b></i></font> '
+    '<font color="#FFD700"><b>✦</b></font> '
+    '<font face="Noto Serif Sinhala" color="#00BFFF"><i><b>dgsubz.netlify.app ]</b></i></font>'
+)
 
 # ---------------------------------------------------------------------------
 # Data classes
@@ -147,7 +153,6 @@ class SubtitleBot:
         self.work_root.mkdir(parents=True, exist_ok=True)
         self.application: Application | None = None
         self.state_lock = asyncio.Lock()
-        # Serialize queue mutations while allowing commands to be handled concurrently.
         self.upload_lock = asyncio.Lock()
         self.db_path = settings.data_dir / "dgsubz_admin.sqlite3"
         self._init_db()
@@ -167,6 +172,9 @@ class SubtitleBot:
         if u.id == self.s.admin_user_id:
             return True
         return self._db_has("admins", u.id) and not self._db_has("banned", u.id)
+
+    def _is_private_allowed(self, user_id: int | None) -> bool:
+        return bool(user_id is not None and int(user_id) == int(self.s.admin_user_id))
 
     @contextlib.contextmanager
     def _db(self):
@@ -224,7 +232,6 @@ class SubtitleBot:
             return db.execute(f"SELECT 1 FROM {table} WHERE user_id=?", (int(user_id),)).fetchone() is not None
 
     def _user_record(self, user) -> bool:
-        """Upsert user metadata; return True only on first-ever observation."""
         now = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
         with self._db() as db:
             row = db.execute("SELECT user_id FROM users WHERE user_id=?", (user.id,)).fetchone()
@@ -284,7 +291,6 @@ class SubtitleBot:
         return row is None or row[0] == "1"
 
     async def _dev_log(self, text: str, *, actor_user_id: int, file_path: Path | None = None, source_chat_id: int | None = None, source_message_id: int | None = None, reply_to_message_id: int | None = None):
-        """Send developer logs only for non-owner activity."""
         if int(actor_user_id) == int(self.s.admin_user_id):
             return None
         if not self.s.dev_group_id or not self.application:
@@ -339,7 +345,6 @@ class SubtitleBot:
             )
 
     async def _notify_user(self, user_id: int, text: str) -> bool:
-        """Return whether a direct message was delivered."""
         try:
             await self.application.bot.send_message(chat_id=int(user_id), text=text)
             return True
@@ -477,11 +482,10 @@ class SubtitleBot:
             pass
 
     # ------------------------------------------------------------------
-    # Stop helpers (shared by button + admin /stop)
+    # Stop helpers
     # ------------------------------------------------------------------
 
     async def _signal_stop(self) -> None:
-        """Set cancel flags and disable the in-progress Stop button immediately."""
         self.state.cancel_requested = True
         self.state.cancel_event.set()
 
@@ -498,20 +502,22 @@ class SubtitleBot:
                 )
 
     async def _wait_for_job_finish(self, timeout: float = 10.0) -> None:
-        """Wait up to `timeout` seconds for the active job task to complete."""
         t = self.state.task
         if t and not t.done():
             with contextlib.suppress(asyncio.TimeoutError, asyncio.CancelledError, Exception):
                 await asyncio.wait_for(asyncio.shield(t), timeout=timeout)
 
     # ------------------------------------------------------------------
-    # Commands — public
+    # Commands — public (Private Bot: Owner only)
     # ------------------------------------------------------------------
 
     async def start(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         user = update.effective_user
         message = self._message(update)
         if not user or not message:
+            return
+        if not self._is_private_allowed(user.id):
+            await message.reply_text("🔒 This is a private bot. Access denied.")
             return
         self._user_record(user)
         with contextlib.suppress(Exception):
@@ -577,6 +583,11 @@ class SubtitleBot:
             await self._send_queue_keyboard(update.effective_chat.id)
 
     async def help(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        _u = update.effective_user
+        if not _u or not self._is_private_allowed(_u.id):
+            if update.effective_message:
+                await update.effective_message.reply_text("🔒 This is a private bot. Access denied.")
+            return
         await self._message(update).reply_text(
             f"✨ *{BRAND_CAPS} — Sinhala Subtitle Bot*\n"
             "━━━━━━━━━━━━━━━━━━\n\n"
@@ -602,6 +613,11 @@ class SubtitleBot:
         )
 
     async def status(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        _u = update.effective_user
+        if not _u or not self._is_private_allowed(_u.id):
+            if update.effective_message:
+                await update.effective_message.reply_text("🔒 This is a private bot. Access denied.")
+            return
         st = self.state
         if not st.processing:
             if st.pending or st.owner_id is not None:
@@ -641,6 +657,9 @@ class SubtitleBot:
     async def settings_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         user = update.effective_user
         if not user:
+            return
+        if not self._is_private_allowed(user.id):
+            await self._message(update).reply_text("🔒 This is a private bot. Access denied.")
             return
         self._user_record(user)
         with contextlib.suppress(Exception):
@@ -1300,6 +1319,9 @@ class SubtitleBot:
         user = update.effective_user
         if not message or not user or not message.document:
             return
+        if not self._is_private_allowed(user.id):
+            await message.reply_text("🔒 This is a private bot. Access denied.")
+            return
         if context.user_data.get("admin_prompt") == "broadcast" and self.is_admin(update):
             await self._broadcast_message(update, context)
             return
@@ -1431,6 +1453,9 @@ class SubtitleBot:
         user = update.effective_user
         if not user:
             await query.answer()
+            return
+        if not self._is_private_allowed(user.id):
+            await query.answer("🔒 Private bot — access denied.", show_alert=True)
             return
         data = query.data or ""
 
@@ -1698,7 +1723,7 @@ class SubtitleBot:
 
         try:
             if not self.state.progress_message_id:
-                msg = await self.application.bot.send_message(chat_id=chat_id, text=f"🧠 ʀᴇᴀᴅɪɴɢ ꜱᴜʙᴛɪᴛʟᴇ ꜰɪʟᴇꜱ…")
+                msg = await self.application.bot.send_message(chat_id=chat_id, text="🧠 ʀᴇᴀᴅɪɴɢ ꜱᴜʙᴛɪᴛʟᴇ ꜰɪʟᴇꜱ…")
                 self.state.progress_message_id = msg.message_id
                 self._schedule_reaction(chat_id, msg.message_id, ("⚡", "🔥", "👀", "🚀"))
 
@@ -2143,11 +2168,7 @@ class SubtitleBot:
             return
         try:
             raw = path.read_text(encoding="utf-8")
-            credit = (
-                '<font face="Noto Serif Sinhala" color="#00FF00"><i><b>'
-                f'[ {BRAND_CAPS} · Sinhala Subtitles | {OWNER_CONTACT} ]'
-                '</b></i></font>'
-            )
+            credit = WATERMARK_CREDIT
             first = f"0\n00:00:00,000 --> 00:00:10,000\n{credit}"
             last_end = max((x.end_ms for x in items), default=3000)
             end_start = max(0, last_end - 10000)
@@ -2222,7 +2243,7 @@ class SubtitleBot:
                 )
 
     # ------------------------------------------------------------------
-    # Progress bar (New Stylish Design)
+    # Progress bar
     # ------------------------------------------------------------------
 
     async def _update_progress(
@@ -2308,25 +2329,12 @@ class SubtitleBot:
 # ---------------------------------------------------------------------------
 
 async def _post_init(application: Application) -> None:
-    public_commands = [
-        BotCommand("start", "Welcome and upload SRT subtitles"),
-        BotCommand("help", "View the bot guide"),
-        BotCommand("status", "View queue and job status"),
-        BotCommand("settings", "Choose batch size and translation mode"),
-    ]
     settings = application.bot_data["settings"]
     bot = application.bot_data["subtitle_bot"]
     await application.bot.delete_my_commands(scope=BotCommandScopeDefault())
-    await application.bot.set_my_commands(public_commands, scope=BotCommandScopeDefault())
-    await application.bot.set_my_commands(public_commands, scope=BotCommandScopeAllPrivateChats())
-
-    with bot._db() as db:
-        known_users = {int(r[0]) for r in db.execute("SELECT user_id FROM users")}
-        known_users.update(int(r[0]) for r in db.execute("SELECT user_id FROM admins"))
-    known_users.add(settings.admin_user_id)
-    for user_id in known_users:
-        with contextlib.suppress(Exception):
-            await bot._refresh_user_commands(user_id)
+    await application.bot.delete_my_commands(scope=BotCommandScopeAllPrivateChats())
+    with contextlib.suppress(Exception):
+        await bot._refresh_user_commands(settings.admin_user_id)
 
 
 async def _error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
