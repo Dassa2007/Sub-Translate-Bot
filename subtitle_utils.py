@@ -98,7 +98,10 @@ def read_srt(path: Path) -> list[SubtitleItem]:
             lines.pop(0)
         if not lines:
             continue
-        if len(lines) < 3:
+        # FIX: allow 2-line blocks (number + timestamp, empty text).
+        # Old code used `len(lines) < 3` which silently DROPPED cues
+        # whose text was empty, causing count mismatch + timing drift feel.
+        if len(lines) < 2:
             continue
         try:
             number = int(lines[0].strip())
@@ -116,7 +119,8 @@ def read_srt(path: Path) -> list[SubtitleItem]:
         g = [int(x) for x in match.groups()[:8]]
         start = ((g[0] * 60 + g[1]) * 60 + g[2]) * 1000 + g[3]
         end = ((g[4] * 60 + g[5]) * 60 + g[6]) * 1000 + g[7]
-        text = "\n".join(lines[2:])
+        # FIX: safely handle empty text (no trailing newline).
+        text = "\n".join(lines[2:]) if len(lines) > 2 else ""
         items.append(SubtitleItem(number, start, end, text, timestamp_line))
         seen.add(number)
     if not items:
