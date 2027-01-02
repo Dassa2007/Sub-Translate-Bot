@@ -85,14 +85,14 @@ from subtitle_utils import (
 # ---------------------------------------------------------------------------
 START_VIDEO_URL = "https://res.cloudinary.com/divxgmr1g/video/upload/v1798426282/wiq2kwlrdzunvyfygorn.mp4"
 OWNER_CONTACT = "@DasunTECH"
-BRAND_CAPS = "ᴅɢꜱᴜʙᴢ"
+BRAND_CAPS = "ʚїɵᴅᴇᴄʜ"
 BRAND_BOLD = "𝐃𝐆𝐒𝐔𝐁𝐙"
-DIV = "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄"
+DIV = "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯"
 KEEPALIVE_INTERVAL = 120  # seconds (Render keep-alive self-ping)
 
 # Watermark (shown at start & end of every translated SRT)
 WATERMARK_CREDIT = (
-    '<font face="Noto Serif Sinhala" color="#BF00FF"><i><b>[ ᴅɢꜱᴜʙᴢ</b></i></font> '
+    '<font face="Noto Serif Sinhala" color="#BF00FF"><i><b>[ ʚїɵᴅᴇᴄʜ</b></i></font> '
     '<font color="#FFD700"><b>✦</b></font> '
     '<font face="Noto Serif Sinhala" color="#FF69B4"><i><b>Sinhala Subtitles</b></i></font> '
     '<font color="#FFD700"><b>✦</b></font> '
@@ -371,7 +371,7 @@ class SubtitleBot:
         if not u or u.id == self.s.admin_user_id:
             return
         await self._dev_log(
-            f"🛡️ ADMIN ACTION\nAdmin: {u.full_name}\nUsername: @{u.username or 'N/A'}\n"
+            f"🛎️ ADMIN ACTION\nAdmin: {u.full_name}\nUsername: @{u.username or 'N/A'}\n"
             f"User ID: {u.id}\nAction: {action}\n"
             f"Time (UTC): {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())}",
             actor_user_id=u.id,
@@ -495,8 +495,8 @@ class SubtitleBot:
                         text=(
                             f"⌛ <b>{BRAND_CAPS} · ǫᴜᴇᴜᴇ ᴇxᴘɪʀᴇᴅ</b>\n"
                             f"{DIV}\n"
-                            f"▸ {count} ǫᴜᴇᴜᴇᴅ ꜰɪʟᴇ(ꜱ) ᴄʟᴇᴀʀᴇᴅ\n"
-                            f"▸ ᴜᴘʟᴏᴀᴅ .ꜱʀᴛ ꜰɪʟᴇꜱ ᴀɢᴀɪɴ ᴡʜᴇɴ ʀᴇᴀᴅʏ"
+                            f"▸ {count} ǫᴜᴇᴜᴇᴅ ꜰɪʟᴇ(ꜱ) ʀᴇᴍᴏᴠᴇᴅ\n"
+                            f"▸ ᴜᴘʟᴏᴀᴅ .ꜱʀᴛ ꜰɪʟᴇꜱ ᴀɢᴀɪɴ ᴛᴏ ʀᴇᴛʀʏ"
                         ),
                         parse_mode="HTML",
                     )
@@ -572,19 +572,19 @@ class SubtitleBot:
             return
 
         start_caption = (
-            f"<blockquote>✦ <b>{BRAND_CAPS} · ꜱɪɴʜᴀʟᴀ ꜱᴜʙᴛɪᴛʟᴇ ʙᴏᴛ</b> ✦</blockquote>\n"
-            "<i>ꜱᴍᴀʀᴛ ᴀɪ ꜱᴜʙᴛɪᴛʟᴇ ᴛʀᴀɴꜱʟᴀᴛᴏʀ</i>\n"
+            f"<blockquote>✦ <b>{BRAND_CAPS} · ꜱɪɴʜᴀʟᴀ ꜱᴜʙᴛɪᴛʟᴇ ᴛʀᴀɴꜱʟᴀᴛᴏʀ</b> ✦</blockquote>\n"
+            "<i>ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ ᴛʜᴇ ꜱᴜʙᴛɪᴛʟᴇ ᴛʀᴀɴꜱʟᴀᴛᴏʀ</i>\n"
             f"{DIV}\n"
-            "🎬 ᴛʀᴀɴꜱʟᴀᴛᴇ ʏᴏᴜʀ ꜰᴀᴠᴏᴜʀɪᴛᴇ ꜱᴜʙᴛɪᴛʟᴇꜱ ɪɴᴛᴏ ɴᴀᴛᴜʀᴀʟ ꜱɪɴʜᴀʟᴀ.\n\n"
-            "📂 <b>ꜰᴏʀᴍᴀᴛ</b>\n"
-            "▸ <code>.ꜱʀᴛ</code> — <i>ᴏɴʟʏ ꜱʀᴛ ꜰɪʟᴇꜱ ᴄᴀɴ ʙᴇ ᴛʀᴀɴꜱʟᴀᴛᴇᴅ</i>\n"
-            "▸ <code>.ᴢɪᴘ</code> — ᴀ ᴢɪᴘ ᴏꜰ .ꜱʀᴛ ꜰɪʟᴇꜱ\n\n"
-            "📦 <b>Qᴜᴇᴜᴇ</b> ▸ ᴜᴘ ᴛᴏ 100 ꜰɪʟᴇꜱ\n"
-            "⚡ <b>ᴍᴏᴅᴇꜱ</b> ▸ ɴᴏʀᴍᴀʟ · ꜰᴀꜱᴛ · ꜱᴜᴘᴇʀ ꜰᴀꜱᴛ\n"
+            "🎬 ꜱᴇɴᴅ ᴀɴʏ ꜱᴜʙᴛɪᴛʟᴇ ꜰɪʟᴇ ᴀɴᴅ ᴡᴇ'ʟʟ ᴛʀᴀɴꜱʟᴀᴛᴇ ɪᴛ ɪɴᴛᴏ ꜱɪɴʜᴀʟᴀ.\n\n"
+            "📂 <b>ꜰᴏʀᴍᴀᴛꜱ</b>\n"
+            "▸ <code>.ꜱʀᴛ</code> — <i>ꜱᴛᴀɴᴅᴀʀᴅ ꜱᴜʙᴛɪᴛʟᴇ ꜰɪʟᴇ</i>\n"
+            "▸ <code>.ᴢɪᴘ</code> — ᴀ ᴢɪᴘ ᴡɪᴛʜ .ꜱʀᴛ ꜰɪʟᴇꜱ\n\n"
+            "📦 <b>Qᴜᴇᴜᴇ</b> ▸ ᴜᴘ ᴛᴏ 100 ꜱᴜʙᴛɪᴛʟᴇꜱ\n"
+            "⚡ <b>ᴍᴏᴅᴇ</b> ▸ ɴᴏʀᴍᴀʟ · ꜰᴀꜱᴛ · ꜱᴜᴘᴇʀ ꜰᴀꜱᴛ\n"
             f"{DIV}\n"
             "💡 /help · /settings · /status\n"
             f"👑 <b>ᴏᴡɴᴇʀ</b> ▸ {OWNER_CONTACT}\n\n"
-            "❤️ <b>ᴍᴀᴅᴇ ꜰᴏʀ ꜱɪɴʜᴀʟᴀ ꜱᴜʙᴛɪᴛʟᴇ ʟᴏᴠᴇʀꜱ</b>"
+            "❤️ <b>ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ᴜꜱɪɴɢ ᴛʜᴇ ꜱᴜʙᴛɪᴛʟᴇ ᴛʀᴀɴꜱʟᴀᴛᴏʀ</b>"
         )
 
         try:
@@ -609,20 +609,20 @@ class SubtitleBot:
         await self._message(update).reply_text(
             f"<blockquote>📖 <b>{BRAND_CAPS} · ɢᴜɪᴅᴇ</b></blockquote>\n"
             f"{DIV}\n"
-            "▸ <b>1</b> · ᴜᴘʟᴏᴀᴅ <code>.ꜱʀᴛ</code> ꜰɪʟᴇꜱ\n"
+            "▸ <b>1</b> · ꜱᴇɴᴅ <code>.ꜱʀᴛ</code> ꜱᴜʙᴛɪᴛʟᴇ\n"
             "▸ <b>2</b> · ᴘʀᴇꜱꜱ 🚀 <b>ᴛʀᴀɴꜱʟᴀᴛᴇ ɴᴏᴡ</b>\n"
-            "▸ <b>3</b> · ʀᴇᴄᴇɪᴠᴇ ᴛʀᴀɴꜱʟᴀᴛᴇᴅ ꜰɪʟᴇꜱ + ᴢɪᴘ\n\n"
-            "📌 <b>ꜰᴏʀᴍᴀᴛ</b> › <code>.ꜱʀᴛ</code> ᴏɴʟʏ <i>(ᴢɪᴘ ᴏꜰ .ꜱʀᴛ ᴀʟꜱᴏ ᴏᴋ)</i>\n"
-            "⏳ ᴀɴ ᴜɴꜱᴛᴀʀᴛᴇᴅ ǫᴜᴇᴜᴇ ɪꜱ ᴄʟᴇᴀʀᴇᴅ ᴀꜰᴛᴇʀ 3 ᴍɪɴᴜᴛᴇꜱ\n\n"
+            "▸ <b>3</b> · ᴡᴀɪᴛ ꜰᴏʀ ᴛʀᴀɴꜱʟᴀᴛᴇᴅ ꜱᴜʙᴛɪᴛʟᴇ + ᴢɪᴘ\n\n"
+            "📌 <b>ᴛɪᴘꜱ</b> › <code>.ᴢɪᴘ</code> ꜱᴇɴᴅ <i>(ᴢɪᴘ ᴡɪᴛʜ .ꜱʀᴛ ᴏɴʟʏ)</i>\n"
+            "⏳ ᴀɴ ᴜɴᴜꜱᴇᴅ ǫᴜᴇᴜᴇ ɪꜱ ᴄʟᴇᴀʀᴇᴅ ᴀꜰᴛᴇʀ 3 ᴍɪɴᴜᴛᴇꜱ\n\n"
             "<b>ᴄᴏᴍᴍᴀɴᴅꜱ</b>\n"
             "▸ ⚙️ /settings — ʙᴀᴛᴄʜ + ᴍᴏᴅᴇ\n"
             "▸ 📊 /status — ǫᴜᴇᴜᴇ + ᴊᴏʙ ɪɴꜰᴏ\n"
-            "▸ 🛑 ꜱᴛᴏᴘ ʙᴜᴛᴛᴏɴ — ʜᴀʟᴛ ᴀᴄᴛɪᴠᴇ ᴊᴏʙ\n\n"
+            "▸ 🛑 ꜱᴛᴏᴘ ʙᴜᴛᴛᴏɴ — ᴄᴀɴᴄᴇʟ ᴀᴄᴛɪᴠᴇ ᴊᴏʙ\n\n"
             f"👑 <b>ᴏᴡɴᴇʀ</b> ▸ {OWNER_CONTACT}\n\n"
             "🔐 <b>ᴀᴅᴍɪɴ</b>\n"
             "▸ 🎛️ /panel · 🧠 /change_model · 🧪 /test_gemini\n"
             "▸ ♻️ /reset · ⏹ /stop\n\n"
-            f"💛 ᴛʜᴀɴᴋꜱ ꜰᴏʀ ᴜꜱɪɴɢ {BRAND_CAPS}"
+            f"💛 ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ᴜꜱɪɴɢ {BRAND_CAPS}"
         )
 
     async def status(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -640,16 +640,16 @@ class SubtitleBot:
                     f"▸ 👤 ᴏᴡɴᴇʀ › <code>{st.owner_id or 0}</code>\n"
                     f"▸ 📁 ꜰɪʟᴇꜱ › <b>{len(st.pending)}/{self.s.max_files}</b>\n"
                     f"▸ 🎚️ ʙᴀᴛᴄʜ › <b>{st.batch_size}</b>\n"
-                    f"▸ 🟡 ꜱᴛᴀᴛᴇ › <b>ᴡᴀɪᴛɪɴɢ</b>\n\n"
-                    "ᴘʀᴇꜱꜱ 🚀 <b>ᴛʀᴀɴꜱʟᴀᴛᴇ ɴᴏᴡ</b> ɪɴ ʏᴏᴜʀ ǫᴜᴇᴜᴇ ᴍᴇꜱꜱᴀɢᴇ.",
+                    f"▸ 🟢 ꜱᴛᴀᴛᴜꜱ › <b>ꜱᴛᴀɴᴅʙʏ</b>\n\n"
+                    "ᴘʀᴇꜱꜱ 🚀 <b>ᴛʀᴀɴꜱʟᴀᴛᴇ ɴᴏᴡ</b> ᴛᴏ ꜱᴛᴀʀᴛ.",
                     parse_mode="HTML",
                 )
             else:
                 await self._message(update).reply_text(
                     f"<blockquote>📊 <b>{BRAND_CAPS} · ꜱᴛᴀᴛᴜꜱ</b></blockquote>\n"
                     f"{DIV}\n"
-                    "▸ 🟢 ᴢᴇʀᴏ ᴀᴄᴛɪᴠᴇ ᴊᴏʙꜱ\n"
-                    "▸ ᴜᴘʟᴏᴀᴅ .ꜱʀᴛ ꜰɪʟᴇꜱ ᴛᴏ ʙᴇɢɪɴ",
+                    "▸ 🟢 ɴᴏ ᴀᴄᴛɪᴠᴇ ᴊᴏʙ\n"
+                    "▸ ꜱᴇɴᴅ .ꜱʀᴛ ꜰɪʟᴇꜱ ᴛᴏ ꜱᴛᴀʀᴛ",
                     parse_mode="HTML",
                 )
             return
@@ -657,9 +657,9 @@ class SubtitleBot:
         done = min(st.translated_successes + st.failed_subtitles, total)
         mode_labels = {"normal": "ɴᴏʀᴍᴀʟ", "fast": "ꜰᴀꜱᴛ", "superfast": "ꜱᴜᴘᴇʀ ꜰᴀꜱᴛ"}
         await self._message(update).reply_text(
-            f"<blockquote>⚡ <b>{BRAND_CAPS} · ʟɪᴠᴇ ᴊᴏʙ</b></blockquote>\n"
+            f"<blockquote>⚡ <b>{BRAND_CAPS} · ᴊᴏʙ ɪɴꜰᴏ</b></blockquote>\n"
             f"{DIV}\n"
-            f"▸ 👤 ᴜꜱᴇʀ › <code>{st.owner_id or 0}</code>\n"
+            f"▸ 👤 ᴏᴡɴᴇʀ › <code>{st.owner_id or 0}</code>\n"
             f"▸ 🎞 ꜰɪʟᴇ › <code>{html.escape(st.active_file_name or 'Preparing…')}</code>\n"
             f"▸ ⚙️ ᴍᴏᴅᴇ › <b>{mode_labels.get(getattr(self, '_active_mode', 'superfast'), 'ꜱᴜᴘᴇʀ ꜰᴀꜱᴛ')}</b>\n"
             f"▸ 🎚️ ʙᴀᴛᴄʜ › <b>{st.batch_size}</b>\n"
@@ -668,7 +668,7 @@ class SubtitleBot:
             f"▸ 🌊 ᴅᴏɴᴇ › <b>{done:,}/{st.total_lines:,}</b>\n"
             f"▸ 🇱🇰 ᴛʀᴀɴꜱʟᴀᴛᴇᴅ › <b>{st.translated_successes:,}</b>\n"
             f"▸ ⚠️ ᴋᴇᴘᴛ › <b>{st.failed_subtitles:,}</b>\n"
-            "▸ 🟢 ꜱᴛᴀᴛᴇ › <b>ʀᴜɴɴɪɴɢ</b>",
+            "▸ 🟢 ꜱᴛᴀᴛᴜꜱ › <b>ʀᴜɴɴɪɴɢ</b>",
             parse_mode="HTML",
         )
 
@@ -717,9 +717,9 @@ class SubtitleBot:
             f"<blockquote>📦 <b>{BRAND_CAPS} · ʙᴀᴛᴄʜ ꜱɪᴢᴇ</b></blockquote>\n"
             f"{DIV}\n"
             f"▸ ᴄᴜʀʀᴇɴᴛ › <b>{size}</b> ʟɪɴᴇꜱ\n"
-            "▸ ʟᴏᴡ · 30 › 🐢 ꜱᴀꜰᴇꜱᴛ\n"
-            "▸ ʙᴀʟᴀɴᴄᴇᴅ · 50 › ⚖️ ɢᴏᴏᴅ\n"
-            "▸ ʜɪɢʜ · 100 › 🚀 ꜰᴀꜱᴛᴇꜱᴛ",
+            "▸ ʟᴏᴡ · 30 › 🐢 ꜱʟᴏᴡᴇʀ\n"
+            "▸ ʙᴀʟᴀɴᴄᴇᴅ · 50 › ⚖️ ᴍᴇᴅɪᴜᴍ\n"
+            "▸ ʜɪɢʜ · 100 › 🚀 ꜰᴀꜱᴛᴇʀ",
             parse_mode="HTML",
             reply_markup=InlineKeyboardMarkup(buttons),
         )
@@ -738,11 +738,11 @@ class SubtitleBot:
             [InlineKeyboardButton(super_label, callback_data="mode:superfast")],
             [InlineKeyboardButton("⬅️ ʙᴀᴄᴋ", callback_data="settings:home")],
         ]
-        note = "ᴄʜᴏᴏꜱᴇ ᴛʀᴀɴꜱʟᴀᴛɪᴏɴ ꜱᴘᴇᴇᴅ."
+        note = "ᴄʜᴏᴏꜱᴇ ʜᴏᴡ ᴛʀᴀɴꜱʟᴀᴛɪᴏɴ ʀᴜɴꜱ."
         if not premium and (not fast_enabled or not super_enabled):
-            note += "\n🔒 ᴏᴡɴᴇʀ-ʟᴏᴄᴋᴇᴅ ᴍᴏᴅᴇꜱ ᴀʀᴇ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ."
+            note += "\n🔒 ꜱᴏᴍᴇ ᴍᴏᴅᴇꜱ ᴀʀᴇ ᴅɪꜱᴀʙʟᴇᴅ ʙʏ ᴛʜᴇ ʙᴏᴛ ᴏᴡɴᴇʀ."
         await query.edit_message_text(
-            f"<blockquote>🎛️ <b>{BRAND_CAPS} · ᴍᴏᴅᴇꜱ</b></blockquote>\n"
+            f"<blockquote>🎛️ <b>{BRAND_CAPS} · ᴍᴏᴅᴇ</b></blockquote>\n"
             f"{DIV}\n"
             f"▸ ᴄᴜʀʀᴇɴᴛ › <b>{labels[mode]}</b>\n"
             f"{DIV}\n"
@@ -774,22 +774,22 @@ class SubtitleBot:
             if not text:
                 raise RuntimeError("Gemini returned an empty response")
             await message.reply_text(
-                f"<blockquote>🧪 <b>{BRAND_CAPS} · ᴀᴘɪ ᴛᴇꜱᴛ</b></blockquote>\n"
+                f"<blockquote>🧪 <b>{BRAND_CAPS} · ᴛᴇꜱᴛ</b></blockquote>\n"
                 f"{DIV}\n"
-                "▸ ✅ ꜱᴛᴀᴛᴜꜱ › <b>ᴘᴀꜱꜱᴇᴅ</b>\n"
+                "▸ ✅ ꜱᴛᴀᴛᴜꜱ › <b>ꜱᴜᴄᴄᴇꜱꜱ</b>\n"
                 f"▸ 🧠 ᴍᴏᴅᴇʟ › <code>{html.escape(self.state.selected_model)}</code>\n"
-                f"▸ 🔑 ᴋᴇʏ ꜱʟᴏᴛ › <b>{self.gemini.current_key_number()}</b>\n"
+                f"▸ 🔑 ᴋᴇʏ ɴᴜᴍʙᴇʀ › <b>{self.gemini.current_key_number()}</b>\n"
                 f"▸ 💬 ʀᴇꜱᴘᴏɴꜱᴇ › <code>{html.escape(text[:120])}</code>",
                 parse_mode="HTML",
             )
         except Exception as exc:
             await message.reply_text(
-                f"<blockquote>🧪 <b>{BRAND_CAPS} · ᴀᴘɪ ᴛᴇꜱᴛ</b></blockquote>\n"
+                f"<blockquote>🧪 <b>{BRAND_CAPS} · ᴛᴇꜱᴛ</b></blockquote>\n"
                 f"{DIV}\n"
                 "▸ ❌ ꜱᴛᴀᴛᴜꜱ › <b>ꜰᴀɪʟᴇᴅ</b>\n"
                 f"▸ 🧠 ᴍᴏᴅᴇʟ › <code>{html.escape(self.state.selected_model)}</code>\n"
-                f"▸ 🔑 ᴋᴇʏ ꜱʟᴏᴛ › <b>{self.gemini.current_key_number()}</b>\n"
-                f"▸ 🧾 ᴇʀʀᴏʀ › <code>{html.escape(self._short_error(exc))}</code>",
+                f"▸ 🔑 ᴋᴇʏ ɴᴜᴍʙᴇʀ › <b>{self.gemini.current_key_number()}</b>\n"
+                f"▸ 🧫 ᴇʀʀᴏʀ › <code>{html.escape(self._short_error(exc))}</code>",
                 parse_mode="HTML",
             )
 
@@ -798,18 +798,18 @@ class SubtitleBot:
             await self._message(update).reply_text("🔒 ᴀᴅᴍɪɴ ᴏɴʟʏ")
             return
         if self.state.processing:
-            await self._message(update).reply_text("⏳ ᴀ ᴊᴏʙ ɪꜱ ʀᴜɴɴɪɴɢ · ᴄʜᴀɴɢᴇ ᴡɪʟʟ ᴀᴘᴘʟʏ ɴᴇxᴛ ᴊᴏʙ")
+            await self._message(update).reply_text("⏳ ᴀ ᴊᴏʙ ɪꜱ ʀᴜɴɴɪɴɢ · ᴍᴏᴅᴇʟ ɪꜱ ʟᴏᴄᴋᴇᴅ ꜰᴏʀ ᴛʜɪꜱ ᴊᴏʙ")
             return
         if context.args:
             requested = context.args[0].strip()
             if requested in {"gemini-1.5-pro", "gemini-1.5-flash", "gemini-1.5-flash-8b"}:
-                await self._message(update).reply_text("❌ ɢᴇᴍɪɴɪ 1.5 ᴍᴏᴅᴇʟꜱ ᴀʀᴇ ꜱʜᴜᴛ ᴅᴏᴡɴ")
+                await self._message(update).reply_text("❌ ᴠᴇʀꜱɪᴏɴ 1.5 ᴍᴏᴅᴇʟꜱ ᴀʀᴇ ɴᴏ ʟᴏɴɢᴇʀ ꜱᴜᴘᴘᴏʀᴛᴇᴅ")
                 return
             if requested not in self.s.models:
                 await self._message(update).reply_text(
                     f"❌ ᴜɴᴋɴᴏᴡɴ ᴍᴏᴅᴇʟ › <code>{html.escape(requested)}</code>\n"
                     f"ᴀᴠᴀɪʟᴀʙʟᴇ › {html.escape(', '.join(self.s.models))}\n\n"
-                    "ᴜꜱᴇ /change_model ꜰᴏʀ ʙᴜᴛᴛᴏɴꜱ",
+                    "ᴜꜱᴇ /change_model ᴡɪᴛʜ ʙᴜᴛᴛᴏɴꜱ",
                     parse_mode="HTML",
                 )
                 return
@@ -835,7 +835,7 @@ class SubtitleBot:
             f"<blockquote>🧠 <b>{BRAND_CAPS} · ᴍᴏᴅᴇʟ</b></blockquote>\n"
             f"{DIV}\n"
             f"▸ ᴄᴜʀʀᴇɴᴛ › <code>{html.escape(self.state.selected_model)}</code>\n\n"
-            "⚡ ꜰᴀꜱᴛᴇꜱᴛ › ǫᴜɪᴄᴋ · ᴄʜᴇᴀᴘ\n"
+            "⚡ ꜰᴀꜱᴛᴇꜱᴛ › ǫᴜɪᴄᴋ · ʟᴏᴡ ᴄᴏꜱᴛ\n"
             "⚖️ ʙᴀʟᴀɴᴄᴇᴅ › ɢᴏᴏᴅ + ꜰᴀꜱᴛ\n"
             "🎯 ᴘʀᴏ › ʜɪɢʜᴇꜱᴛ ǫᴜᴀʟɪᴛʏ · ꜱʟᴏᴡ"
         )
@@ -853,7 +853,7 @@ class SubtitleBot:
             await self._signal_stop()
             await self._log_admin_action(update, "Requested reset while a translation job was active")
             await self._message(update).reply_text(
-                "🛑 ʀᴇꜱᴇᴛ ʀᴇǫᴜᴇꜱᴛᴇᴅ · ᴊᴏʙ ꜱᴛᴏᴘᴘɪɴɢ ꜱʜᴏʀᴛʟʏ"
+                "🛑 ꜱᴛᴏᴘ ʀᴇǫᴜᴇꜱᴛᴇᴅ · ᴊᴏʙ ɪꜱ ᴄᴀɴᴄᴇʟʟɪɴɢ"
             )
             return
         self._clear_release_timer()
@@ -861,7 +861,7 @@ class SubtitleBot:
         self._cleanup_job_dir()
         self._hard_clear_state(keep_model=True)
         await self._log_admin_action(update, "Reset queue and temporary state")
-        await self._message(update).reply_text("♻️ ʀᴇꜱᴇᴛ ᴄᴏᴍᴘʟᴇᴛᴇ · ǫᴜᴇᴜᴇ + ᴛᴇᴍᴘ 괄ᴇᴀʀᴇᴅ")
+        await self._message(update).reply_text("♻️ ʀᴇꜱᴇᴛ ᴄᴏᴍᴘʟᴇᴛᴇ · ǫᴜᴇᴜᴇ + ᴛᴇᴍᴘ ᴄʟᴇᴀʀᴇᴅ")
 
     async def admin_stop(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         if not self.is_admin(update):
@@ -879,7 +879,7 @@ class SubtitleBot:
 
         user_chat_id = self.state.queue_chat_id
         await self._signal_stop()
-        await self._message(update).reply_text("🛑 ꜱᴛᴏᴘ ꜱɪɢɴᴀʟ ꜱᴇɴᴛ · ᴡᴀɪᴛɪɴɢ…")
+        await self._message(update).reply_text("🛑 ꜱᴛᴏᴘ ꜱɪɢɴᴀʟ ꜱᴇɴᴛ · ᴄᴀɴᴄᴇʟʟɪɴɢ…")
         await self._wait_for_job_finish(timeout=10.0)
 
         admin_chat_id = update.effective_chat.id if update.effective_chat else None
@@ -888,14 +888,14 @@ class SubtitleBot:
                 await self.application.bot.send_message(
                     chat_id=user_chat_id,
                     text=(
-                        "🛑 ᴊᴏʙ ꜱᴛᴏᴘᴘᴇᴅ ʙʏ ᴀᴅᴍɪɴ\n"
-                        "▸ ᴄᴏᴍᴘʟᴇᴛᴇᴅ ꜰɪʟᴇꜱ ʀᴇᴍᴀɪɴ ɪɴ ᴛʜɪꜱ ᴄʜᴀᴛ\n"
-                        "▸ ʏᴏᴜ ᴄᴀɴ ꜱᴛᴀʀᴛ ᴀ ɴᴇᴡ ᴊᴏʙ ɴᴏᴡ 🙂"
+                        "🛑 ᴊᴏʙ ᴄᴀɴᴄᴇʟʟᴇᴅ ʙʏ ᴀᴅᴍɪɴ\n"
+                        "▸ ᴄᴏᴍᴘʟᴇᴛᴇᴅ ꜰɪʟᴇꜱ ʀᴇᴍᴀɪɴ ɪɴ ᴄʜᴀᴛ\n"
+                        "▸ ᴜᴘʟᴏᴀᴅ ᴀ ɴᴇᴡ ꜱᴜʙᴛɪᴛʟᴇ ᴛᴏ ᴛʀʏ ᴀɢᴀɪɴ 🙂"
                     ),
                 )
 
         await self._log_admin_action(update, "Stopped active translation job")
-        await self._message(update).reply_text("✅ ᴊᴏʙ ꜱᴛᴏᴘᴘᴇᴅ · ʙᴏᴛ ɪꜱ ꜰʀᴇᴇ")
+        await self._message(update).reply_text("✅ ᴊᴏʙ ᴄᴀɴᴄᴇʟʟᴇᴅ · ǫᴜᴇᴜᴇ ʀᴇꜱᴇᴛ")
 
     # ------------------------------------------------------------------
     # Owner/admin management panel
@@ -903,7 +903,7 @@ class SubtitleBot:
 
     def _public_commands(self):
         return [
-            BotCommand("start", "🚀 ʙᴏᴛ ɪɴꜰᴏ · ᴜᴘʟᴏᴀᴅ"),
+            BotCommand("start", "🚀 ᴏᴘᴇɴ ʙᴏᴛ · ꜱᴜʙᴍɪᴛ"),
             BotCommand("help", "📖 ɢᴜɪᴅᴇ"),
             BotCommand("status", "📊 ꜱᴛᴀᴛᴜꜱ"),
             BotCommand("settings", "⚙️ ꜱᴇᴛᴛɪɴɢꜱ"),
@@ -915,7 +915,7 @@ class SubtitleBot:
             BotCommand("change_model", "🧠 ᴄʜᴀɴɢᴇ ᴍᴏᴅᴇʟ"),
             BotCommand("reset", "♻️ ʀᴇꜱᴇᴛ"),
             BotCommand("stop", "⏹ ꜱᴛᴏᴘ ᴊᴏʙ"),
-            BotCommand("test_gemini", "🧪 ᴛᴇꜱᴛ ᴀᴘɪ"),
+            BotCommand("test_gemini", "🧪 ᴛᴇꜱᴛ ɢᴇᴍɪɴɪ"),
         ]
 
     def _commands_for_user_id(self, user_id: int):
@@ -955,7 +955,7 @@ class SubtitleBot:
         await message.reply_text(
             f"<blockquote>🛡️ <b>{BRAND_CAPS} · ᴀᴅᴍɪɴ ᴍᴀɴᴀɢᴇᴍᴇɴᴛ</b></blockquote>\n"
             f"{DIV}\n"
-            "ᴄʜᴏᴏꜱᴇ ᴀɴ ᴀᴄᴛɪᴏɴ ʙᴇʟᴏᴡ.",
+            "ᴄʜᴏᴏꜱᴇ ᴀɴ ᴏᴘᴛɪᴏɴ ʙᴇʟᴏᴡ.",
             parse_mode="HTML",
             reply_markup=markup,
         )
@@ -974,8 +974,8 @@ class SubtitleBot:
         await message.reply_text(
             f"<blockquote>🎛️ <b>{BRAND_CAPS} · ᴀᴅᴍɪɴ ᴘᴀɴᴇʟ</b></blockquote>\n"
             f"{DIV}\n"
-            "▸ 🟢 ON / 🔴 OFF › ɢʟᴏʙᴀʟ ꜰᴀꜱᴛ ᴍᴏᴅᴇꜱ\n"
-            "▸ 👑 ᴏᴡɴᴇʀ + ⭐ ᴠɪᴘ › ᴀʟᴡᴀʏꜱ ᴀʟʟᴏᴡᴇᴅ",
+            "▸ 🟢 ON / 🔴 OFF › ᴛᴏɢɢʟᴇ ꜰᴀꜱᴛ ᴍᴏᴅᴇ\n"
+            "▸ 👑 ᴏᴡɴᴇʀ + ⯐ ᴠɪᴘ › ꜱᴘᴇᴄɪᴀʟ ᴀᴄᴄᴇꜱꜱ",
             parse_mode="HTML", reply_markup=self._panel_markup()
         )
 
@@ -1031,7 +1031,7 @@ class SubtitleBot:
             )
         elif data == "adm:home":
             await q.edit_message_text(
-                f"<blockquote>🛡️ <b>{BRAND_CAPS} · ᴀᴅᴍɪɴ ᴍᴀɴᴀɢᴇᴍᴇɴᴛ</b></blockquote>\n{DIV}\nᴄʜᴏᴏꜱᴇ ᴀɴ ᴀᴄᴛɪᴏɴ.",
+                f"<blockquote>🛡️ <b>{BRAND_CAPS} · ᴀᴅᴍɪɴ ᴍᴀɴᴀɢᴇᴍᴇɴᴛ</b></blockquote>\n{DIV}\nᴄʜᴏᴏꜱᴇ ᴀɴ ᴏᴘᴛɪᴏɴ ʙᴇʟᴏᴡ.",
                 parse_mode="HTML",
                 reply_markup=InlineKeyboardMarkup([
                     [InlineKeyboardButton("🟢 ᴀᴅᴅ ᴀᴅᴍɪɴ", callback_data="adm:add")],
@@ -1042,8 +1042,8 @@ class SubtitleBot:
             await q.edit_message_text(
                 f"<blockquote>🎛️ <b>{BRAND_CAPS} · ᴀᴅᴍɪɴ ᴘᴀɴᴇʟ</b></blockquote>\n"
                 f"{DIV}\n"
-                "▸ 🟢 ON / 🔴 OFF › ɢʟᴏʙᴀʟ ꜰᴀꜱᴛ ᴍᴏᴅᴇꜱ\n"
-                "▸ 👑 ᴏᴡɴᴇʀ + ⭐ ᴠɪᴘ › ᴀʟᴡᴀʏꜱ ᴀʟʟᴏᴡᴇᴅ",
+                "▸ 🟢 ON / 🔴 OFF › ᴛᴏɢɢʟᴇ ꜰᴀꜱᴛ ᴍᴏᴅᴇ\n"
+                "▸ 👑 ᴏᴡɴᴇʀ + ⯐ ᴠɪᴘ › ꜱᴘᴇᴄɪᴀʟ ᴀᴄᴄᴇꜱꜱ",
                 parse_mode="HTML", reply_markup=self._panel_markup()
             )
         elif data in {"panel:toggle_fast", "panel:toggle_superfast"}:
@@ -1058,8 +1058,8 @@ class SubtitleBot:
             await q.edit_message_text(
                 f"<blockquote>⚙️ <b>{BRAND_CAPS} · {label.upper()} ᴍᴏᴅᴇ</b></blockquote>\n"
                 f"{DIV}\n"
-                f"▸ ꜱᴛᴀᴛᴇ › <b>{state_txt}</b>\n"
-                "▸ 👑 ᴏᴡɴᴇʀ + ⭐ ᴠɪᴘ › ᴀʟʟᴏᴡᴇᴅ",
+                f"▸ ꜱᴛᴀᴛᴜꜱ › <b>{state_txt}</b>\n"
+                "▸ 👑 ᴏᴡɴᴇʀ + ⯐ ᴠɪᴘ › ᴀꜰꜰᴇᴄᴛᴇᴅ",
                 parse_mode="HTML",
                 reply_markup=InlineKeyboardMarkup([self._back_button()]),
             )
@@ -1101,12 +1101,12 @@ class SubtitleBot:
             )
         elif data == "panel:users":
             await q.edit_message_text(
-                "⚙️ <b>ᴜꜱᴇʀꜱ ꜱᴇᴛᴛɪɴɢꜱ</b>",
+                "⚙️ <b>ᴜꜱᴇʀ ᴍᴀɴᴀɢᴇᴍᴇɴᴛ</b>",
                 parse_mode="HTML",
                 reply_markup=InlineKeyboardMarkup([
-                    [InlineKeyboardButton("♾️ ʀᴇᴍᴏᴠᴇ ʟɪᴍɪᴛ", callback_data="users:unlimited")],
-                    [InlineKeyboardButton("⭐ ᴠɪᴘ ᴍᴇᴍʙᴇʀꜱ", callback_data="users:vip")],
-                    [InlineKeyboardButton("📏 ʟɪᴍɪᴛ ᴜꜱᴇʀꜱ", callback_data="users:limits")],
+                    [InlineKeyboardButton("♾️ ᴜɴʟɪᴍɪᴛᴇᴅ ᴜꜱᴇʀ", callback_data="users:unlimited")],
+                    [InlineKeyboardButton("⯐ ᴠɪᴘ ᴍᴇᴍʙᴇʀꜱ", callback_data="users:vip")],
+                    [InlineKeyboardButton("📏 ᴜꜱᴇʀ ʟɪᴍɪᴛꜱ", callback_data="users:limits")],
                     [InlineKeyboardButton("🗑️ ʀᴇᴍᴏᴠᴇ ᴜꜱᴇʀ", callback_data="users:remove")],
                     self._back_button(),
                 ]),
@@ -1114,13 +1114,13 @@ class SubtitleBot:
         elif data == "users:unlimited":
             context.user_data["admin_prompt"] = "unlimited_user"
             await q.edit_message_text(
-                "♾️ <b>ʀᴇᴍᴏᴠᴇ ʟɪᴍɪᴛ</b>\n\nSend the user ID or known username.",
+                "♾️ <b>ᴜɴʟɪᴍɪᴛᴇᴅ ᴜꜱᴇʀ</b>\n\nSend the user ID or known username.",
                 parse_mode="HTML",
                 reply_markup=InlineKeyboardMarkup([self._back_button("panel:users")]),
             )
         elif data == "users:vip":
             await q.edit_message_text(
-                "⭐ <b>ᴠɪᴘ ᴍᴇᴍʙᴇʀꜱ</b>",
+                "⯐ <b>ᴠɪᴘ ᴍᴇᴍʙᴇʀꜱ</b>",
                 parse_mode="HTML",
                 reply_markup=InlineKeyboardMarkup([
                     [InlineKeyboardButton("➕ ᴀᴅᴅ ᴠɪᴘ", callback_data="vip:add")],
@@ -1131,13 +1131,13 @@ class SubtitleBot:
         elif data == "vip:add":
             context.user_data["admin_prompt"] = "vip_add"
             await q.edit_message_text(
-                "⭐ <b>ᴀᴅᴅ ᴠɪᴘ</b>\n\nSend the user ID or known username.",
+                "⯐ <b>ᴀᴅᴅ ᴠɪᴘ</b>\n\nSend the user ID or known username.",
                 parse_mode="HTML",
                 reply_markup=InlineKeyboardMarkup([self._back_button("users:vip")]),
             )
         elif data == "vip:remove":
             with self._db() as db: rows = db.execute("SELECT v.user_id,u.username,u.full_name FROM vip v LEFT JOIN users u ON u.user_id=v.user_id ORDER BY v.added_at").fetchall()
-            buttons = [[InlineKeyboardButton(f"⭐ {r['full_name'] or 'User'} (@{r['username'] or 'N/A'}) · {r['user_id']}", callback_data=f"vip:removeid:{r['user_id']}")] for r in rows]
+            buttons = [[InlineKeyboardButton(f"⯐ {r['full_name'] or 'User'} (@{r['username'] or 'N/A'}) · {r['user_id']}", callback_data=f"vip:removeid:{r['user_id']}")] for r in rows]
             buttons.append(self._back_button("users:vip"))
             await q.edit_message_text(
                 "➖ <b>ʀᴇᴍᴏᴠᴇ ᴠɪᴘ</b>\n\nSelect a user:",
@@ -1155,7 +1155,7 @@ class SubtitleBot:
             )
         elif data == "users:limits":
             await q.edit_message_text(
-                "📏 <b>ᴅᴀɪʟʏ ʟɪᴍɪᴛ</b>\n\nChoose a limit for regular users.",
+                "📏 <b>ᴅᴀɪʟʏ ʟɪᴍɪᴛꜱ</b>\n\nChoose a limit for regular users.",
                 parse_mode="HTML",
                 reply_markup=InlineKeyboardMarkup([
                     [InlineKeyboardButton("20/day",callback_data="limit:set:20"),InlineKeyboardButton("30/day",callback_data="limit:set:30")],
@@ -1242,7 +1242,7 @@ class SubtitleBot:
                 names.append(f"▸ +{len(new_users)-20} ᴍᴏʀᴇ")
             if not names:
                 names = ["▸ ɴᴏɴᴇ"]
-            active = "ʏᴇꜱ" if self.state.processing else "ɴᴏ"
+            active = "ʀᴜɴ" if self.state.processing else "ɴᴏ"
             await q.edit_message_text(
                 f"<blockquote>📊 <b>{BRAND_CAPS} · {label} ʀᴇᴘᴏʀᴛ</b></blockquote>\n"
                 f"{DIV}\n"
@@ -1252,10 +1252,10 @@ class SubtitleBot:
                 f"▸ ❌ ꜰᴀɪʟᴇᴅ ꜰɪʟᴇꜱ › <b>{ev['failed_files']}</b>\n"
                 f"▸ ⚠️ ꜰᴀɪʟᴇᴅ ʟɪɴᴇꜱ › <b>{ev['failed_lines']}</b>\n"
                 f"▸ ⏱ ᴀᴠɢ ᴛɪᴍᴇ › <b>{float(ev['avg_time'] or 0):.1f}s</b>\n"
-                f"▸ 🔄 ᴀᴄᴛɪᴠᴇ › <b>{html.escape(active)}</b>",
+                f"▸ 🔄 ᴊᴏʙ › <b>{html.escape(active)}</b>",
                 parse_mode="HTML",
                 reply_markup=InlineKeyboardMarkup([
-                    [InlineKeyboardButton("⬅️ ᴘᴇʀɪᴏᴅꜱ", callback_data="panel:stats")],
+                    [InlineKeyboardButton("⬅️ ꜱᴛᴀᴛꜱ", callback_data="panel:stats")],
                     self._back_button(),
                 ]),
             )
@@ -1264,7 +1264,7 @@ class SubtitleBot:
             enabled=bool(row and row[0]=='1')
             state_txt = "🟢 ON" if enabled else "🔴 OFF"
             await q.edit_message_text(
-                f"🔧 <b>ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ</b>\n\n▸ ꜱᴛᴀᴛᴇ › <b>{state_txt}</b>",
+                f"🔧 <b>ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ</b>\n\n▸ ꜱᴛᴀᴛᴜꜱ › <b>{state_txt}</b>",
                 parse_mode="HTML",
                 reply_markup=InlineKeyboardMarkup([
                     [InlineKeyboardButton("🟢 ᴛᴜʀɴ ON" if not enabled else "🔴 ᴛᴜʀɴ OFF", callback_data="maint:toggle")],
@@ -1296,7 +1296,7 @@ class SubtitleBot:
                 return
             with contextlib.suppress(Exception):
                 await q.edit_message_reply_markup(reply_markup=None)
-            await q.message.reply_text("📢 ʙʀᴏᴀᴅᴄᴀꜱᴛ ꜱᴛᴀʀᴛᴇᴅ · ᴡᴀɪᴛ ꜰᴏʀ ʀᴇᴘᴏʀᴛ…")
+            await q.message.reply_text("📢 ʙʀᴏᴀᴅᴄᴀꜱᴛ ʀᴜɴɴɪɴɢ · ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ…")
             await self._execute_broadcast(update, int(source_chat), int(source_message))
             with contextlib.suppress(Exception):
                 await q.edit_message_text("✅ Broadcast finished.", reply_markup=InlineKeyboardMarkup([self._back_button()]))
@@ -1351,14 +1351,14 @@ class SubtitleBot:
                 db.execute("INSERT OR REPLACE INTO admins(user_id,username,full_name,added_at) VALUES(?,?,?,?)",(target,row['username'] if row else "",row['full_name'] if row else "",time.strftime('%Y-%m-%d %H:%M:%S',time.gmtime())))
             await self.application.bot.set_my_commands(self._admin_commands(),scope=BotCommandScopeChat(chat_id=target))
             await self._log_admin_action(update,f"Promoted user ID {target} to admin")
-            await self._notify_user(target, f"🎉 ʏᴏᴜ ᴀʀᴇ ɴᴏᴡ ᴀ {BRAND_CAPS} ᴀᴅᴍɪɴ 🛡️\n\n▸ ᴀᴅᴍɪɴ ᴘᴀɴᴇʟ › /panel\n▸ ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ ᴛʜᴇ ᴛᴇᴀᴍ ✨")
+            await self._notify_user(target, f"🎉 ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ {BRAND_CAPS} ᴀᴅᴍɪɴ 🛡️\n\n▸ ᴀᴅᴍɪɴ ᴘᴀɴᴇʟ › /panel\n▸ ᴜꜱᴇ ʏᴏᴜʀ ᴘᴏᴡᴇʀ ᴡɪꜱᴇʟʏ ✨")
             context.user_data.pop("admin_prompt",None); await msg.reply_text(f"✅ ᴜꜱᴇʀ {target} › ᴀᴅᴍɪɴ", reply_markup=InlineKeyboardMarkup([self._back_button("adm:home")])); return
         if prompt == "ban_user":
             if target==self.s.admin_user_id or (self._db_has("admins",target) and not self.is_owner(update)):
                 await msg.reply_text("🔒 Cannot ban owner/admin."); return
             with self._db() as db: db.execute("INSERT OR REPLACE INTO banned(user_id,reason,added_at) VALUES(?,?,?)",(target,"Admin action",time.strftime('%Y-%m-%d %H:%M:%S',time.gmtime())))
             await self._log_admin_action(update,f"Banned user ID {target}")
-            await self._notify_user(target, "⛔ ᴀᴄᴄᴇꜱꜱ ꜱᴜꜱᴘᴇɴᴅᴇᴅ ʙʏ ᴀᴅᴍɪɴ")
+            await self._notify_user(target, "⛔ ʏᴏᴜʀ ᴀᴄᴄᴇꜱꜱ ʜᴀꜱ ʙᴇᴇɴ ʀᴇꜱᴛʀɪᴄᴛᴇᴅ ʙʏ ᴀᴅᴍɪɴ")
             context.user_data.pop("admin_prompt",None); await msg.reply_text(f"🚫 ᴜꜱᴇʀ {target} › ʙᴀɴɴᴇᴅ", reply_markup=InlineKeyboardMarkup([self._back_button("panel:ban")])); return
         if prompt in {"unlimited_user","vip_add"}:
             table="unlimited" if prompt=="unlimited_user" else "vip"
@@ -1368,21 +1368,21 @@ class SubtitleBot:
             if table == "vip":
                 delivered = await self._notify_user(
                     target,
-                    f"✦ {BRAND_BOLD} · ᴘʀᴇᴍɪᴜᴍ ✦\n"
+                    f"✦ {BRAND_BOLD} · ᴡᴇʟᴄᴏᴍᴇ ✦\n"
                     f"{DIV}\n"
-                    "🎉 ʏᴏᴜʀ ᴀᴄᴄᴏᴜɴᴛ ɪꜱ ɴᴏᴡ ᴠɪᴘ\n"
-                    "▸ 🚀 ᴀʟʟ ᴛʀᴀɴꜱʟᴀᴛɪᴏɴ ᴍᴏᴅᴇꜱ\n"
-                    f"▸ 💛 ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ꜱᴜᴘᴘᴏʀᴛɪɴɢ {BRAND_CAPS}",
+                    "🎉 ʏᴏᴜ ʜᴀᴠᴇ ʙᴇᴇɴ ɢɪᴠᴇɴ ᴠɪᴘ ᴀᴄᴄᴇꜱꜱ\n"
+                    "▸ 🚀 ᴀʟʟ ᴛʀᴀɴꜱʟᴀᴛɪᴏɴ ᴍᴏᴅᴇꜱ ᴜɴʟᴏᴄᴋᴇᴅ\n"
+                    f"▸ 💛 ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ᴜꜱɪɴɢ {BRAND_CAPS}",
                 )
                 await self._dev_log(
-                    f"✦ {BRAND_BOLD} · ᴠɪᴘ ᴘʀᴏᴍᴏᴛɪᴏɴ ✦\n"
+                    f"✦ {BRAND_BOLD} · ᴠɪᴘ ɢʀᴀɴᴛᴇᴅ ✦\n"
                     f"👤 Target › {target}\n"
                     f"🛡️ Admin › {update.effective_user.full_name} · {update.effective_user.id}\n"
                     f"📩 Notification › {'Delivered' if delivered else 'Not delivered'}",
                     actor_user_id=update.effective_user.id,
                 )
             context.user_data.pop("admin_prompt",None)
-            note = f"{'♾️ Unlimited' if table=='unlimited' else '⭐ VIP'} › user {target}"
+            note = f"{'♾️ Unlimited' if table=='unlimited' else '⯐ VIP'} › user {target}"
             if table == "vip" and not delivered:
                 note += "\n⚠️ Notification not delivered — ask user to /start."
             await msg.reply_text(note, reply_markup=InlineKeyboardMarkup([self._back_button("panel:users")])); return
@@ -1394,7 +1394,7 @@ class SubtitleBot:
         context.user_data["broadcast_source_chat"] = msg.chat_id
         context.user_data["broadcast_source_message"] = msg.message_id
         await msg.reply_text(
-            f"👀 ᴘʀᴇᴠɪᴇᴡ ʀᴇᴀᴅʏ\n{DIV}\nᴛᴀʀɢᴇᴛ › {len(self._registered_user_ids())} ᴜꜱᴇʀꜱ\nᴄᴏɴꜰɪʀᴍ ᴛᴏ ꜱᴇɴᴅ.",
+            f"📤 ᴘʀᴇᴠɪᴇᴡ ʀᴇᴀᴅʏ\n{DIV}\nᴛᴀʀɢᴇᴛꜱ › {len(self._registered_user_ids())} ᴜꜱᴇʀꜱ\nᴄᴏɴꜰɪʀᴍ ʙᴇꜰᴏʀᴇ ꜱᴇɴᴅ.",
             reply_markup=InlineKeyboardMarkup([
                 [InlineKeyboardButton("✅ ᴄᴏɴꜰɪʀᴍ ʙʀᴏᴀᴅᴄᴀꜱᴛ", callback_data="broadcast:confirm")],
                 [InlineKeyboardButton("❌ ᴄᴀɴᴄᴇʟ", callback_data="broadcast:cancel")],
@@ -1503,13 +1503,13 @@ class SubtitleBot:
         with self._db() as db:
             maintenance = db.execute("SELECT value FROM settings WHERE key='maintenance'").fetchone()
         if maintenance and maintenance[0] == '1' and not self.is_admin(update):
-            await message.reply_text("🔧 ʙᴏᴛ ᴜɴᴅᴇʀ ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ")
+            await message.reply_text("🔧 ʙᴏᴛ ɪꜱ ᴜɴᴅᴇʀ ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ")
             return
         if self._is_other_user(user.id):
             await self._busy_message(update)
             return
         if self.state.processing:
-            await message.reply_text("⏳ ᴀ ᴊᴏʙ ɪꜱ ʀᴜɴɴɪɴɢ · ᴡᴀɪᴛ")
+            await message.reply_text("⏳ ᴀ ᴊᴏʙ ɪꜱ ʀᴜɴɴɪɴɢ · ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ")
             return
 
         if self.state.last_results:
@@ -1525,10 +1525,10 @@ class SubtitleBot:
         suffix = Path(filename).suffix.lower()
         if suffix not in {".srt", ".zip"}:
             await message.reply_text(
-                f"❌ <b>ꜰᴏʀᴍᴀᴛ ɴᴏᴛ ꜱᴜᴘᴘᴏʀᴛᴇᴅ</b>\n"
+                f"❌ <b>ᴜɴꜱᴜᴘᴘᴏʀᴛᴇᴅ ꜰɪʟᴇ</b>\n"
                 f"{DIV}\n"
-                "▸ <code>.ꜱʀᴛ</code> — <i>ᴏɴʟʏ ꜱʀᴛ ꜰɪʟᴇꜱ ᴄᴀɴ ʙᴇ ᴛʀᴀɴꜱʟᴀᴛᴇᴅ</i>\n"
-                "▸ <code>.ᴢɪᴘ</code> — ᴀ ᴢɪᴘ ᴏꜰ .ꜱʀᴛ ꜰɪʟᴇꜱ",
+                "▸ <code>.ꜱʀᴛ</code> — <i>ꜱᴛᴀɴᴅᴀʀᴅ ꜱᴜʙᴛɪᴛʟᴇ ꜰɪʟᴇ</i>\n"
+                "▸ <code>.ᴢɪᴘ</code> — ᴀ ᴢɪᴘ ᴡɪᴛʜ .ꜱʀᴛ ꜰɪʟᴇꜱ",
                 parse_mode="HTML",
             )
             return
@@ -1536,7 +1536,7 @@ class SubtitleBot:
         self.state.batch_size = self._get_batch(user.id)
         limit = self._daily_limit(user.id)
         if limit and self._usage_today(user.id) + len(self.state.pending) >= limit:
-            await message.reply_text(f"📏 ᴅᴀɪʟʏ ʟɪᴍɪᴛ ʀᴇᴀᴄʜᴇᴅ › {limit} ꜰɪʟᴇꜱ/ᴅᴀʏ\n{OWNER_CONTACT}")
+            await message.reply_text(f"📏 ᴅᴀɪʟʏ ʟɪᴍɪᴛ ʀᴇᴀᴄʜᴇᴅ › {limit} ꜱᴜʙᴛɪᴛʟᴇꜱ/ᴅᴀʏ\n{OWNER_CONTACT}")
             return
         self._set_user_action(user.id, f"Uploaded {filename}")
         job_dir = self._ensure_work_dir()
@@ -1923,7 +1923,8 @@ class SubtitleBot:
                     title_hint = detect_context_hint(pf.original_name, pf.source_label)
                     out = unique_path(output_dir, Path(pf.original_name).stem + "__si.srt")
                     file_items.append((pf, items, title_hint, out))
-                    total_subtitles += len(items)
+                    # FIX: count only non-empty-text items for progress totals.
+                    total_subtitles += sum(1 for x in items if x.text.strip())
                 except Exception as exc:
                     self.state.error_messages.append(
                         f"{pf.original_name}: preprocess failed ({self._short_error(exc)}) — skipped"
@@ -1966,7 +1967,14 @@ class SubtitleBot:
                     SubtitleItem(x.number, x.start_ms, x.end_ms, x.text, x.timestamp_line)
                     for x in items
                 ]
-                chunks = build_chunks(items, self.state.batch_size, self.s.max_chars_per_call)
+                # FIX: filter out empty-text items before chunking — they would
+                # trigger "Empty translation for ID …" errors from Gemini.
+                # Empty items stay in `translated` and get written back unchanged.
+                processable_items = [x for x in items if x.text.strip()]
+                if processable_items:
+                    chunks = build_chunks(processable_items, self.state.batch_size, self.s.max_chars_per_call)
+                else:
+                    chunks = []
 
                 mode = getattr(self, "_active_mode", "superfast")
                 if mode == "normal":
@@ -2360,21 +2368,58 @@ class SubtitleBot:
     # ------------------------------------------------------------------
 
     def _add_credit_cues(self, path: Path, items: list[SubtitleItem]) -> None:
+        """
+        Add watermark credit cues to the output SRT WITHOUT overlapping any
+        subtitle timestamps.
+
+        FIX v2:
+          - First credit is only added when there is a real silent gap
+            (>= 2.5s) before the first subtitle. Credit ends 200ms before
+            subtitle #1 starts. No overlap → no hidden subtitles.
+          - End credit is always placed AFTER the last subtitle (starts
+            +500ms after last_end), never on top of it.
+          - Original blocks are copied through UNCHANGED (timestamps
+            preserved verbatim from the translated file).
+        """
         if not items:
             return
         try:
             raw = path.read_text(encoding="utf-8")
             credit = WATERMARK_CREDIT
-            first = f"0\n00:00:00,000 --> 00:00:10,000\n{credit}"
-            last_end = max((x.end_ms for x in items), default=3000)
-            end_start = max(0, last_end - 10000)
-            end = (
-                f"{max((x.number for x in items), default=0) + 1}\n"
-                f"{format_srt_time(end_start)} --> {format_srt_time(last_end)}\n{credit}"
+
+            first_start = min(x.start_ms for x in items)
+            last_end = max(x.end_ms for x in items)
+            last_number = max(x.number for x in items)
+
+            parts: list[str] = []
+
+            # ── FIRST CREDIT ────────────────────────────────────────────
+            # Only if there is a real silent gap (>= 2.5s) before subtitle #1
+            if first_start >= 2500:
+                credit_end = first_start - 200
+                parts.append(
+                    f"0\n"
+                    f"00:00:00,000 --> {format_srt_time(credit_end)}\n"
+                    f"{credit}"
+                )
+
+            # ── ORIGINAL SUBTITLES (timestamps untouched) ───────────────
+            parts.append(raw.rstrip())
+
+            # ── LAST CREDIT ─────────────────────────────────────────────
+            # Always after the last subtitle — never overlapping
+            end_cue = (
+                f"{last_number + 1}\n"
+                f"{format_srt_time(last_end + 500)} --> {format_srt_time(last_end + 3500)}\n"
+                f"{credit}"
             )
-            path.write_text(first + "\n\n" + raw.rstrip() + "\n\n" + end + "\n", encoding="utf-8")
+            parts.append(end_cue)
+
+            path.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
         except Exception as exc:
-            self.state.error_messages.append(f"{path.name}: credit overlay skipped ({self._short_error(exc)})")
+            self.state.error_messages.append(
+                f"{path.name}: credit overlay skipped ({self._short_error(exc)})"
+            )
 
     async def _send_single_output(self, chat_id: int, path: Path, index: int, total: int) -> None:
         try:
